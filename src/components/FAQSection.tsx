@@ -43,8 +43,8 @@ const FAQS: FAQItem[] = [
   {
     id: 'faq-5',
     category: 'shipping',
-    question: 'How does the Buy 2 Get 1 Free offer work?',
-    answer: 'Simply add any 3 eligible products (raw packs, flavored pouches, or combos) to your shopping cart. When you reach checkout, the lowest-priced eligible item is automatically discounted to ₹0.00. Free express air shipping applies automatically on all prepaid orders.',
+    question: 'How does the Buy 2 Get 1 Free & wholesale offer work?',
+    answer: 'Simply tap Enquiry Now on any 3 products or send us your mix selection on WhatsApp. Our team will apply the Buy 2 Get 1 offer or share custom bulk wholesale rates for orders of 10 KG and above.',
     highlight: 'Auto-Applied at Checkout · Free Express Shipping',
   },
   {

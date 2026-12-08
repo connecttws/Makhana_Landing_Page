@@ -10,10 +10,8 @@ const RAW_PRODUCTS = [
     id: 'raw-pack-2',
     name: 'Raw Makhana - Pack of 2',
     weight: '500g Total (2 x 250g)',
-    salePrice: 749,
-    regularPrice: 1198,
-    unitPrice: 'Rs. 1,498/kg',
-    badge: 'Sale · 37% OFF',
+    badge: 'Popular Pack',
+    subtitle: 'Direct Farm Harvest · Grade 6+ Jumbo',
     image: '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM.jpeg',
     rating: 4.9,
   },
@@ -21,10 +19,8 @@ const RAW_PRODUCTS = [
     id: 'raw-pack-5',
     name: 'Raw Makhana - Pack of 5',
     weight: '1250g Total (5 x 250g)',
-    salePrice: 1899,
-    regularPrice: 2995,
-    unitPrice: 'Rs. 1,519/kg',
-    badge: 'Best Value · Save ₹1,096',
+    badge: 'Best Value Pack',
+    subtitle: 'Family & Wholesale Combo · 0% Trans Fat',
     image: '/images/ag-og/WhatsApp%20Image%202026-11-30%20at%2011.08.22%20AM.jpeg',
     rating: 5.0,
   },
@@ -32,10 +28,8 @@ const RAW_PRODUCTS = [
     id: 'raw-single',
     name: 'Premium Raw Makhana',
     weight: '250g Single Pouch',
-    salePrice: 399,
-    regularPrice: 599,
-    unitPrice: 'Rs. 1,596/kg',
     badge: 'Single Pouch',
+    subtitle: '100% Unroasted Snow-White Seeds',
     image: '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.35%20AM.jpeg',
     rating: 4.8,
   },
@@ -43,10 +37,8 @@ const RAW_PRODUCTS = [
     id: 'raw-pack-4',
     name: 'Raw Makhana - Pack of 4',
     weight: '1kg Total (4 x 250g)',
-    salePrice: 1499,
-    regularPrice: 2396,
-    unitPrice: 'Rs. 1,499/kg',
-    badge: 'Sale · Save ₹897',
+    badge: '1 KG Value Pack',
+    subtitle: 'Mithila GI Origin · Resealable Foil',
     image: '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM%20(1).jpeg',
     rating: 4.9,
   },
@@ -74,11 +66,9 @@ export const HomFeaturedCollection: React.FC = () => {
         {/* 4 Product Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {RAW_PRODUCTS.map((prod) => {
-            const savings = prod.regularPrice - prod.salePrice;
             const whatsappUrl = getDirectWhatsAppUrl({
               productName: prod.name,
               packWeight: prod.weight,
-              price: prod.salePrice,
             });
 
             return (
@@ -94,7 +84,7 @@ export const HomFeaturedCollection: React.FC = () => {
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
 
-                  {/* Sale Tag Badge */}
+                  {/* Tag Badge */}
                   <div className="absolute top-3.5 left-3.5">
                     <span className="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#DBE9E0] text-[#1F5C4A]">
                       {prod.badge}
@@ -110,34 +100,20 @@ export const HomFeaturedCollection: React.FC = () => {
 
                 {/* Info Container */}
                 <div className="p-5 flex flex-col flex-1 justify-between bg-white border-t border-[#F5ECE0]">
-                  <div className="space-y-1.5 mb-4">
+                  <div className="space-y-1.5 mb-5">
                     <span className="text-[11px] uppercase tracking-wider text-stone-500 font-medium">
                       {prod.weight}
                     </span>
                     <h3 className="text-base sm:text-lg font-semibold text-[#111111] group-hover:text-[#15803D] transition-colors leading-snug">
                       {prod.name}
                     </h3>
-                    <p className="text-[11px] text-[#6B635C] font-normal">
-                      Unit price {prod.unitPrice}
+                    <p className="text-xs text-[#6B635C] font-normal">
+                      {prod.subtitle}
                     </p>
                   </div>
 
-                  {/* Price & Green Enquiry Now Action */}
-                  <div className="space-y-3 pt-2 border-t border-[#F5ECE0]">
-                    <div className="flex items-baseline justify-between">
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-xl font-bold text-[#111111] tabular-nums">
-                          Rs. {prod.salePrice}.00
-                        </span>
-                        <span className="text-xs text-stone-400 line-through tabular-nums">
-                          Rs. {prod.regularPrice}.00
-                        </span>
-                      </div>
-                      <span className="text-[11px] font-semibold text-[#15803D]">
-                        Save ₹{savings}
-                      </span>
-                    </div>
-
+                  {/* Green Enquiry Now Action */}
+                  <div className="pt-3 border-t border-[#F5ECE0]">
                     <a
                       href={whatsappUrl}
                       target="_blank"

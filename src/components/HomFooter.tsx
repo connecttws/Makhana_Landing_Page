@@ -365,7 +365,7 @@ export const HomFooter: React.FC<HomFooterProps> = ({ onExploreCollection }) => 
               </h4>
             </div>
             <p className="text-sm text-[#EDEAE1] leading-relaxed font-normal">
-              Join <span className="text-white font-semibold">15,000+ conscious snackers</span> in The Good Crunch Club. Get secret harvest drops, wholesome dietitian recipes, and ₹100 OFF your first delivery.
+              Join <span className="text-white font-semibold">15,000+ conscious snackers</span> in The Good Crunch Club. Get secret harvest drops, wholesome dietitian recipes, and exclusive wholesale updates.
             </p>
 
             <form onSubmit={handleSubscribe} className="space-y-2.5">
@@ -389,7 +389,7 @@ export const HomFooter: React.FC<HomFooterProps> = ({ onExploreCollection }) => 
               {subscribed && (
                 <div className="p-3 rounded-xl bg-[#143527] border border-[#236348] text-xs text-emerald-200 flex items-center gap-2 animate-fadeIn">
                   <Check className="w-4 h-4 text-emerald-300 stroke-[3] shrink-0" />
-                  <span>Welcome to The Good Crunch Club! Check your inbox for ₹100 OFF.</span>
+                  <span>Welcome to The Good Crunch Club! Check your inbox for updates.</span>
                 </div>
               )}
             </form>

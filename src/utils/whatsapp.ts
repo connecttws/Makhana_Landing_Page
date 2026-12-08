@@ -4,7 +4,6 @@ export const WHATSAPP_DISPLAY = '+91 9667148928';
 export interface EnquiryContext {
   productName?: string;
   packWeight?: string;
-  price?: number;
   badge?: string;
   image?: string;
   defaultQuantity?: string;
@@ -24,9 +23,6 @@ export function buildWhatsAppEnquiryMessage(context?: EnquiryContext): string {
 
     if (context.packWeight) {
       lines.push(`• *Pack / Size:* ${context.packWeight}`);
-    }
-    if (context.price) {
-      lines.push(`• *Listed Price:* ₹${context.price}.00`);
     }
     if (context.defaultQuantity) {
       lines.push(`• *Requirement:* ${context.defaultQuantity}`);

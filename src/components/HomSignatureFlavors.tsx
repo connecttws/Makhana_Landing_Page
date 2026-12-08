@@ -10,61 +10,41 @@ const SIGNATURE_FLAVORS = [
     id: 'cream-onion',
     name: 'Cream & Onion',
     tagline: 'Smooth, creamy delight with a savory toasted onion twist',
-    price: 249,
-    regularPrice: 299,
-    weight: '200g Pouch',
+    weight: '200g Pouch · Olive Oil Roasted',
     image: '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM.jpeg',
     badge: 'Popular Favorite',
-    packId: 'flavor-single',
-    flavorId: 'cream-onion',
   },
   {
     id: 'achari-mango',
     name: 'Achari Mango',
     tagline: 'Spicy, tangy, and irresistibly reminiscent of Indian pickles',
-    price: 249,
-    regularPrice: 299,
-    weight: '200g Pouch',
+    weight: '200g Pouch · Olive Oil Roasted',
     image: '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.35%20AM.jpeg',
     badge: 'Desi Tangy Spice',
-    packId: 'flavor-single',
-    flavorId: 'achari-mango',
   },
   {
     id: 'pudina-masala',
     name: 'Pudina Masala',
     tagline: 'Minty, crunchy, and healthy makhana snack',
-    price: 249,
-    regularPrice: 299,
-    weight: '200g Pouch',
+    weight: '200g Pouch · Olive Oil Roasted',
     image: '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM%20(1).jpeg',
     badge: 'Garden Fresh',
-    packId: 'flavor-single',
-    flavorId: 'pudina-spiced',
   },
   {
     id: 'peri-peri',
     name: 'Peri Peri',
     tagline: 'Fiery, smoky crunch seasoned with crushed red paprika kick',
-    price: 249,
-    regularPrice: 299,
-    weight: '200g Pouch',
+    weight: '200g Pouch · Olive Oil Roasted',
     image: '/images/ag-og/WhatsApp%20Image%202026-11-30%20at%2011.08.22%20AM.jpeg',
     badge: 'Fiery Kick',
-    packId: 'flavor-single',
-    flavorId: 'peri-peri',
   },
   {
     id: 'salt-pepper',
     name: 'Himalayan Salt & Pepper',
     tagline: 'A classic balance of bold crushed pepper and subtle pink salt',
-    price: 249,
-    regularPrice: 299,
-    weight: '200g Pouch',
+    weight: '200g Pouch · Olive Oil Roasted',
     image: '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM.jpeg',
     badge: 'Classic Balance',
-    packId: 'flavor-single',
-    flavorId: 'himalayan-salt',
   },
 ];
 
@@ -234,36 +214,24 @@ export const HomSignatureFlavors: React.FC = () => {
                         </p>
                       </div>
 
-                      {/* Price & Actions */}
+                      {/* Pack Meta & Green WhatsApp Enquiry Button */}
                       <div className="pt-4 border-t border-[#F5ECE0] space-y-3">
-                        <div className="flex items-baseline justify-center gap-2">
-                          <span className="text-xl font-bold text-[#111111] tabular-nums">
-                            ₹{flavor.price}.00
-                          </span>
-                          <span className="text-xs text-stone-400 line-through tabular-nums font-normal">
-                            ₹{flavor.regularPrice}.00
-                          </span>
-                          <span className="text-[10.5px] font-semibold text-[#1F5C4A] bg-[#DBE9E0] px-2 py-0.5 rounded-full">
-                            Save ₹50
-                          </span>
-                        </div>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B635C]">
+                          {flavor.weight}
+                        </p>
 
-                        {/* Green WhatsApp Enquiry Action Button */}
-                        <div className="pt-1">
-                          <a
-                            href={getDirectWhatsAppUrl({
-                              productName: `${flavor.name} Roasted Makhana`,
-                              packWeight: flavor.weight,
-                              price: flavor.price,
-                            })}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full py-3 px-4 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_6px_18px_rgba(22,163,74,0.28)] hover:shadow-[0_8px_22px_rgba(22,163,74,0.38)] hover:-translate-y-0.5"
-                          >
-                            <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                            <span>Enquiry Now</span>
-                          </a>
-                        </div>
+                        <a
+                          href={getDirectWhatsAppUrl({
+                            productName: `${flavor.name} Roasted Makhana`,
+                            packWeight: flavor.weight,
+                          })}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full py-3 px-4 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_6px_18px_rgba(22,163,74,0.28)] hover:shadow-[0_8px_22px_rgba(22,163,74,0.38)] hover:-translate-y-0.5"
+                        >
+                          <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                          <span>Enquiry Now</span>
+                        </a>
                       </div>
 
                     </div>
