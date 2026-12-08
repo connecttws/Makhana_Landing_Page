@@ -3,12 +3,9 @@
 import React, { useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { getDirectWhatsAppUrl } from '../utils/whatsapp';
 
-interface NavbarProps {
-  onOpenEnquiry: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry }) => {
+export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -82,14 +79,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry }) => {
 
         {/* Right Corner Compact Green Enquiry Now CTA */}
         <div className="flex items-center gap-2.5 shrink-0 lg:pl-4">
-          <button
-            type="button"
-            onClick={onOpenEnquiry}
+          <a
+            href={getDirectWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#15803D] to-[#16A34A] hover:from-[#166534] hover:to-[#15803D] text-white text-[11px] font-bold uppercase tracking-wider shadow-sm hover:shadow transition-all cursor-pointer whitespace-nowrap shrink-0"
           >
             <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
             <span>Enquiry Now</span>
-          </button>
+          </a>
 
           {/* Mobile hamburger menu toggle */}
           <button

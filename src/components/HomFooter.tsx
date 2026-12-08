@@ -177,7 +177,7 @@ export const HomFooter: React.FC<HomFooterProps> = ({ onExploreCollection }) => 
                   <Phone className="w-3.5 h-3.5 text-[#C8A24A]" />
                 </div>
                 <a
-                  href="https://wa.me/919667148928?text=Hello%20AZ-OG%20Makhana%20Team%2C%20I%20would%20like%20to%20enquire%20about%20your%20Makhana%20products%20and%20wholesale%20pricing."
+                  href="https://wa.me/919667148928?text=Hi%2C%20I%20want%20to%20buy%20Makhana.%20Please%20share%20pricing%20and%20availability."
                   target="_blank"
                   rel="noreferrer"
                   className="text-[#EDEAE1] hover:text-[#4ADE80] transition-colors font-medium"

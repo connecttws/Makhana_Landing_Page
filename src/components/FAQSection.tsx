@@ -179,7 +179,7 @@ export const FAQSection: React.FC = () => {
               <span>Email Us</span>
             </a>
             <a
-              href="https://wa.me/919667148928?text=Hello%20AZ-OG%20Makhana%20Team%2C%20I%20would%20like%20to%20enquire%20about%20your%20Makhana%20products%20and%20pricing."
+              href="https://wa.me/919667148928?text=Hi%2C%20I%20want%20to%20buy%20Makhana.%20Please%20share%20product%20details%20and%20pricing."
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#15803D] to-[#16A34A] text-white text-xs font-bold hover:from-[#166534] hover:to-[#15803D] transition-all shadow-sm"

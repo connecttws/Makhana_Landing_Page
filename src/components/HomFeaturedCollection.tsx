@@ -2,12 +2,8 @@
 
 import React from 'react';
 import { Star } from 'lucide-react';
-import { EnquiryContext } from '../utils/whatsapp';
+import { getDirectWhatsAppUrl } from '../utils/whatsapp';
 import { WhatsAppIcon } from './WhatsAppIcon';
-
-interface HomFeaturedCollectionProps {
-  onEnquiry: (context: EnquiryContext) => void;
-}
 
 const RAW_PRODUCTS = [
   {
@@ -56,9 +52,7 @@ const RAW_PRODUCTS = [
   },
 ];
 
-export const HomFeaturedCollection: React.FC<HomFeaturedCollectionProps> = ({
-  onEnquiry,
-}) => {
+export const HomFeaturedCollection: React.FC = () => {
   return (
     <section id="premium-raw" className="py-14 sm:py-20 lg:py-24 bg-[#FFF8F1] border-b border-[#F0E5D8]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
@@ -81,6 +75,11 @@ export const HomFeaturedCollection: React.FC<HomFeaturedCollectionProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {RAW_PRODUCTS.map((prod) => {
             const savings = prod.regularPrice - prod.salePrice;
+            const whatsappUrl = getDirectWhatsAppUrl({
+              productName: prod.name,
+              packWeight: prod.weight,
+              price: prod.salePrice,
+            });
 
             return (
               <div
@@ -139,23 +138,15 @@ export const HomFeaturedCollection: React.FC<HomFeaturedCollectionProps> = ({
                       </span>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onEnquiry({
-                          productName: prod.name,
-                          packWeight: prod.weight,
-                          price: prod.salePrice,
-                          badge: prod.badge,
-                          image: prod.image,
-                          defaultQuantity: '10 KG (Wholesale Min.)',
-                        })
-                      }
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="w-full py-3 px-4 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_6px_18px_rgba(22,163,74,0.28)] hover:shadow-[0_8px_22px_rgba(22,163,74,0.38)] hover:-translate-y-0.5"
                     >
                       <WhatsAppIcon className="w-4 h-4 shrink-0" />
                       <span>Enquiry Now</span>
-                    </button>
+                    </a>
                   </div>
 
                 </div>

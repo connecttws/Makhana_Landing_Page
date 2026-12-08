@@ -2,14 +2,14 @@
 
 import React from 'react';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { getDirectWhatsAppUrl } from '../utils/whatsapp';
 
-interface HomMixAndMatchPromoProps {
-  onApplyOffer: () => void;
-}
-
-export const HomMixAndMatchPromo: React.FC<HomMixAndMatchPromoProps> = ({
-  onApplyOffer,
-}) => {
+export const HomMixAndMatchPromo: React.FC = () => {
+  const whatsappUrl = getDirectWhatsAppUrl({
+    productName: 'Buy 2 Get 1 Free — Mix & Match Combo',
+    packWeight: 'Mixed Raw & Flavoured Packs',
+    defaultQuantity: 'Mix & Match / Wholesale Offer',
+  });
   return (
     <section id="mix-and-match" className="py-16 sm:py-24 bg-[#FFF8F1] border-b border-[#F0E5D8] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
@@ -37,14 +37,15 @@ export const HomMixAndMatchPromo: React.FC<HomMixAndMatchPromoProps> = ({
 
             {/* CTA & Trust note */}
             <div className="pt-2 flex flex-wrap items-center gap-5">
-              <button
-                type="button"
-                onClick={onApplyOffer}
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-8 py-3.5 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all cursor-pointer shadow-[0_8px_22px_rgba(22,163,74,0.3)] hover:shadow-[0_10px_26px_rgba(22,163,74,0.4)] flex items-center gap-2.5 uppercase tracking-wider group"
               >
                 <WhatsAppIcon className="w-4.5 h-4.5 shrink-0" />
                 <span>Enquiry Now</span>
-              </button>
+              </a>
 
               <span className="text-xs sm:text-sm text-[#666666] font-medium flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />

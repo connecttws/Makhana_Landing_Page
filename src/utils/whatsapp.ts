@@ -2,7 +2,7 @@ export const WHATSAPP_NUMBER = '919667148928';
 export const WHATSAPP_DISPLAY = '+91 9667148928';
 
 export interface EnquiryContext {
-  productName: string;
+  productName?: string;
   packWeight?: string;
   price?: number;
   badge?: string;
@@ -10,71 +10,39 @@ export interface EnquiryContext {
   defaultQuantity?: string;
 }
 
-export interface WhatsAppTemplateFields {
-  productName: string;
-  packWeight?: string;
-  price?: number;
-  quantityOption: string;
-  customerName?: string;
-  customerPhone?: string;
-  customerCity?: string;
-  notes?: string;
-}
-
 /**
- * Generates a structured WhatsApp enquiry message template for AZ-OG Makhana.
+ * Generates a direct, ready-to-send WhatsApp enquiry template starting with
+ * "Hi, I want to buy Makhana."
  */
-export function buildWhatsAppEnquiryMessage(fields: WhatsAppTemplateFields): string {
-  const lines: string[] = [
-    '*New Enquiry — AZ-OG Makhana*',
-    '',
-    'Hello AZ-OG Makhana Team,',
-    'I would like to enquire about the following product:',
-    '',
-    `• *Product:* ${fields.productName}`,
-  ];
+export function buildWhatsAppEnquiryMessage(context?: EnquiryContext): string {
+  const lines: string[] = ['Hi, I want to buy Makhana.'];
 
-  if (fields.packWeight) {
-    lines.push(`• *Pack / Size:* ${fields.packWeight}`);
-  }
-  if (fields.price) {
-    lines.push(`• *Listed Price:* ₹${fields.price}.00`);
-  }
-  lines.push(`• *Order Quantity / Requirement:* ${fields.quantityOption}`);
-
-  const hasCustomerInfo =
-    Boolean(fields.customerName?.trim()) ||
-    Boolean(fields.customerPhone?.trim()) ||
-    Boolean(fields.customerCity?.trim());
-
-  if (hasCustomerInfo) {
+  if (context?.productName) {
     lines.push('');
-    lines.push('*Customer Details:*');
-    if (fields.customerName?.trim()) {
-      lines.push(`• *Name:* ${fields.customerName.trim()}`);
-    }
-    if (fields.customerPhone?.trim()) {
-      lines.push(`• *Phone:* ${fields.customerPhone.trim()}`);
-    }
-    if (fields.customerCity?.trim()) {
-      lines.push(`• *City / Delivery Location:* ${fields.customerCity.trim()}`);
-    }
-  }
+    lines.push('*Enquiry Details — AZ-OG Makhana*');
+    lines.push(`• *Product:* ${context.productName}`);
 
-  if (fields.notes?.trim()) {
-    lines.push('');
-    lines.push(`• *Message / Note:* ${fields.notes.trim()}`);
+    if (context.packWeight) {
+      lines.push(`• *Pack / Size:* ${context.packWeight}`);
+    }
+    if (context.price) {
+      lines.push(`• *Listed Price:* ₹${context.price}.00`);
+    }
+    if (context.defaultQuantity) {
+      lines.push(`• *Requirement:* ${context.defaultQuantity}`);
+    }
   }
 
   lines.push('');
-  lines.push('Please share bulk/retail pricing, delivery timeline, and availability. Thank you!');
+  lines.push('Please share pricing, availability, and order details. Thank you!');
 
   return lines.join('\n');
 }
 
 /**
- * Generates a direct wa.me URL pre-filled with the formatted enquiry template.
+ * Generates the direct wa.me link pre-filled with the formatted enquiry template.
  */
-export function getWhatsAppEnquiryUrl(message: string): string {
+export function getDirectWhatsAppUrl(context?: EnquiryContext): string {
+  const message = buildWhatsAppEnquiryMessage(context);
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }

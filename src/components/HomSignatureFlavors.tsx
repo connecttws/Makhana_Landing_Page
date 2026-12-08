@@ -2,12 +2,8 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { EnquiryContext } from '../utils/whatsapp';
+import { getDirectWhatsAppUrl } from '../utils/whatsapp';
 import { WhatsAppIcon } from './WhatsAppIcon';
-
-interface HomSignatureFlavorsProps {
-  onEnquiry: (context: EnquiryContext) => void;
-}
 
 const SIGNATURE_FLAVORS = [
   {
@@ -72,9 +68,7 @@ const SIGNATURE_FLAVORS = [
   },
 ];
 
-export const HomSignatureFlavors: React.FC<HomSignatureFlavorsProps> = ({
-  onEnquiry,
-}) => {
+export const HomSignatureFlavors: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [visibleCount, setVisibleCount] = useState(3);
@@ -256,23 +250,19 @@ export const HomSignatureFlavors: React.FC<HomSignatureFlavorsProps> = ({
 
                         {/* Green WhatsApp Enquiry Action Button */}
                         <div className="pt-1">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onEnquiry({
-                                productName: `${flavor.name} Roasted Makhana`,
-                                packWeight: flavor.weight,
-                                price: flavor.price,
-                                badge: flavor.badge,
-                                image: flavor.image,
-                                defaultQuantity: '10 KG (Wholesale Min.)',
-                              })
-                            }
+                          <a
+                            href={getDirectWhatsAppUrl({
+                              productName: `${flavor.name} Roasted Makhana`,
+                              packWeight: flavor.weight,
+                              price: flavor.price,
+                            })}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="w-full py-3 px-4 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_6px_18px_rgba(22,163,74,0.28)] hover:shadow-[0_8px_22px_rgba(22,163,74,0.38)] hover:-translate-y-0.5"
                           >
                             <WhatsAppIcon className="w-4 h-4 shrink-0" />
                             <span>Enquiry Now</span>
-                          </button>
+                          </a>
                         </div>
                       </div>
 
