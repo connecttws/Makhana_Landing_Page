@@ -53,11 +53,14 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
   const [quantityRequired, setQuantityRequired] = useState(QUANTITY_RANGES[0]);
   const [deliveryTimeline, setDeliveryTimeline] = useState(DELIVERY_TIMELINES[0]);
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
+  const [sheetSaved, setSheetSaved] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+    setSheetSaved(false);
 
     if (!name.trim() || !phone.trim() || !city.trim()) {
       setErrorMsg('Please fill in your Name, Phone Number, and City.');
@@ -70,7 +73,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
       return;
     }
 
-    const url = getQuoteWhatsAppUrl({
+    const whatsappUrl = getQuoteWhatsAppUrl({
       name,
       phone,
       city,
@@ -80,8 +83,35 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
       selectedProduct,
     });
 
-    setSubmittedUrl(url);
-    window.open(url, '_blank', 'noopener,noreferrer');
+    setIsSubmitting(true);
+    try {
+      const res = await fetch('/api/quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          phone: phone.trim(),
+          city: city.trim(),
+          businessType,
+          quantityRequired,
+          deliveryTimeline,
+          selectedProduct: selectedProduct || 'General Wholesale Enquiry',
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || 'Could not save to Google Sheet right now, you can still send via WhatsApp below.');
+      } else {
+        setSheetSaved(true);
+      }
+    } catch {
+      setErrorMsg('Network issue saving your quote. You can still send directly via WhatsApp below.');
+    } finally {
+      setIsSubmitting(false);
+      setSubmittedUrl(whatsappUrl);
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    }
   };
 
   return (
@@ -335,7 +365,11 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
               <div className="p-4 rounded-2xl bg-[#ECFDF3] border border-[#BBF7D0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#14532D]">
                   <CheckCircle2 className="w-5 h-5 text-[#15803D] shrink-0" />
-                  <span>Thank you! Your quote request is ready on WhatsApp.</span>
+                  <span>
+                    {sheetSaved
+                      ? 'Thank you! Your quote details are saved and ready on WhatsApp.'
+                      : 'Thank you! Your quote request is ready on WhatsApp.'}
+                  </span>
                 </div>
                 <a
                   href={submittedUrl}
@@ -357,10 +391,11 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
 
               <button
                 type="submit"
-                className="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-[0_8px_24px_rgba(22,163,74,0.3)] hover:shadow-[0_10px_28px_rgba(22,163,74,0.4)] transition-all flex items-center justify-center gap-2.5 cursor-pointer shrink-0"
+                disabled={isSubmitting}
+                className="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] disabled:opacity-60 text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-[0_8px_24px_rgba(22,163,74,0.3)] hover:shadow-[0_10px_28px_rgba(22,163,74,0.4)] transition-all flex items-center justify-center gap-2.5 cursor-pointer shrink-0"
               >
                 <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                <span>Get My Quote</span>
+                <span>{isSubmitting ? 'Submitting...' : 'Get My Quote'}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
             </div>
