@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ShoppingBag, Check, Zap, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { EnquiryContext } from '../utils/whatsapp';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface HomSignatureFlavorsProps {
-  onAddToCart: (packId: string, flavorId: string) => void;
-  onQuickBuy: (packId: string, flavorId: string) => void;
+  onEnquiry: (context: EnquiryContext) => void;
 }
 
 const SIGNATURE_FLAVORS = [
@@ -16,7 +17,7 @@ const SIGNATURE_FLAVORS = [
     price: 249,
     regularPrice: 299,
     weight: '200g Pouch',
-    image: '/images/hom/flavor_cream_onion.png',
+    image: '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM.jpeg',
     badge: 'Popular Favorite',
     packId: 'flavor-single',
     flavorId: 'cream-onion',
@@ -28,7 +29,7 @@ const SIGNATURE_FLAVORS = [
     price: 249,
     regularPrice: 299,
     weight: '200g Pouch',
-    image: '/images/hom/flavor_achari_mango.png',
+    image: '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.35%20AM.jpeg',
     badge: 'Desi Tangy Spice',
     packId: 'flavor-single',
     flavorId: 'achari-mango',
@@ -40,7 +41,7 @@ const SIGNATURE_FLAVORS = [
     price: 249,
     regularPrice: 299,
     weight: '200g Pouch',
-    image: '/images/hom/flavor_pudina_masala.png',
+    image: '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM%20(1).jpeg',
     badge: 'Garden Fresh',
     packId: 'flavor-single',
     flavorId: 'pudina-spiced',
@@ -52,7 +53,7 @@ const SIGNATURE_FLAVORS = [
     price: 249,
     regularPrice: 299,
     weight: '200g Pouch',
-    image: '/images/hom/flavor_peri_peri.png',
+    image: '/images/ag-og/WhatsApp%20Image%202026-11-30%20at%2011.08.22%20AM.jpeg',
     badge: 'Fiery Kick',
     packId: 'flavor-single',
     flavorId: 'peri-peri',
@@ -64,7 +65,7 @@ const SIGNATURE_FLAVORS = [
     price: 249,
     regularPrice: 299,
     weight: '200g Pouch',
-    image: '/images/hom/flavor_salt_pepper.png',
+    image: '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM.jpeg',
     badge: 'Classic Balance',
     packId: 'flavor-single',
     flavorId: 'himalayan-salt',
@@ -72,12 +73,10 @@ const SIGNATURE_FLAVORS = [
 ];
 
 export const HomSignatureFlavors: React.FC<HomSignatureFlavorsProps> = ({
-  onAddToCart,
-  onQuickBuy,
+  onEnquiry,
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [addedId, setAddedId] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState(3);
 
   const total = SIGNATURE_FLAVORS.length;
@@ -125,12 +124,6 @@ export const HomSignatureFlavors: React.FC<HomSignatureFlavorsProps> = ({
     }, 4000);
     return () => clearInterval(interval);
   }, [isPaused, nextSlide]);
-
-  const handleAdd = (flavor: typeof SIGNATURE_FLAVORS[0]) => {
-    onAddToCart(flavor.packId, flavor.flavorId);
-    setAddedId(flavor.id);
-    setTimeout(() => setAddedId(null), 1800);
-  };
 
   // Touch swipe support with vertical scroll preservation (touch-action: pan-y)
   const touchStartX = useRef<number | null>(null);
@@ -198,7 +191,6 @@ export const HomSignatureFlavors: React.FC<HomSignatureFlavorsProps> = ({
             }}
           >
             {SIGNATURE_FLAVORS.map((flavor, index) => {
-              const isAdded = addedId === flavor.id;
               // Highlight the center/active card
               const isCenterCard =
                 visibleCount === 3
@@ -217,13 +209,13 @@ export const HomSignatureFlavors: React.FC<HomSignatureFlavorsProps> = ({
                         : 'border-[#E8DFD3] shadow-sm hover:shadow-md hover:border-[#1F5C4A]/40'
                     }`}
                   >
-                    {/* Top Image Frame matching live House of Makhana screenshot */}
+                    {/* Top Image Frame */}
                     <div className="p-4 sm:p-5 pb-0">
-                      <div className="relative aspect-[16/11] overflow-hidden rounded-[18px] bg-[#FAF5EE] flex items-center justify-center p-3">
+                      <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-[#FAF5EE]">
                         <img
                           src={flavor.image}
                           alt={flavor.name}
-                          className="w-full h-full object-contain hover:scale-105 transition-transform duration-500 select-none"
+                          className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500 select-none"
                           draggable={false}
                           loading="lazy"
                         />
@@ -262,31 +254,24 @@ export const HomSignatureFlavors: React.FC<HomSignatureFlavorsProps> = ({
                           </span>
                         </div>
 
-                        {/* Dual Action Buttons */}
-                        <div className="grid grid-cols-2 gap-2 pt-1">
+                        {/* Green WhatsApp Enquiry Action Button */}
+                        <div className="pt-1">
                           <button
-                            onClick={() => handleAdd(flavor)}
-                            className="w-full py-2.5 px-3 text-xs font-semibold uppercase tracking-wider text-[#1F5C4A] bg-[#FFF8F1] border border-[#1F5C4A] rounded-full hover:bg-[#1F5C4A] hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                            type="button"
+                            onClick={() =>
+                              onEnquiry({
+                                productName: `${flavor.name} Roasted Makhana`,
+                                packWeight: flavor.weight,
+                                price: flavor.price,
+                                badge: flavor.badge,
+                                image: flavor.image,
+                                defaultQuantity: '10 KG (Wholesale Min.)',
+                              })
+                            }
+                            className="w-full py-3 px-4 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_6px_18px_rgba(22,163,74,0.28)] hover:shadow-[0_8px_22px_rgba(22,163,74,0.38)] hover:-translate-y-0.5"
                           >
-                            {isAdded ? (
-                              <>
-                                <Check className="w-3.5 h-3.5 stroke-[3]" />
-                                <span>Added</span>
-                              </>
-                            ) : (
-                              <>
-                                <ShoppingBag className="w-3.5 h-3.5" />
-                                <span>Add</span>
-                              </>
-                            )}
-                          </button>
-
-                          <button
-                            onClick={() => onQuickBuy(flavor.packId, flavor.flavorId)}
-                            className="w-full py-2.5 px-3 text-xs font-semibold uppercase tracking-wider text-white bg-[#1F5C4A] hover:bg-[#164638] rounded-full transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
-                          >
-                            <Zap className="w-3.5 h-3.5 fill-current text-[#C8A24A]" />
-                            <span>Buy Now</span>
+                            <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                            <span>Enquiry Now</span>
                           </button>
                         </div>
                       </div>

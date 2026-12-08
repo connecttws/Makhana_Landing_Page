@@ -223,6 +223,28 @@ export function getFlavorById(flavorId: string): FlavorOption {
   return flavor || FLAVOR_OPTIONS[0];
 }
 
+const PRODUCT_IMAGE_BY_KEY: Record<string, string> = {
+  'raw-pack-2': '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM.jpeg',
+  'raw-pack-5': '/images/ag-og/WhatsApp%20Image%202026-11-30%20at%2011.08.22%20AM.jpeg',
+  'raw-single': '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.35%20AM.jpeg',
+  'raw-pack-4': '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM%20(1).jpeg',
+  'achari-mango': '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.35%20AM.jpeg',
+  'pudina-spiced': '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM%20(1).jpeg',
+  'peri-peri': '/images/ag-og/WhatsApp%20Image%202026-11-30%20at%2011.08.22%20AM.jpeg',
+  'combo-3': '/images/ag-og/WhatsApp%20Image%202026-11-30%20at%2011.08.22%20AM.jpeg',
+};
+
+/** Resolve the client product image matching a cart pack/flavor selection. */
+export function getProductImage(packId: string, flavorId?: string): string {
+  if (flavorId && PRODUCT_IMAGE_BY_KEY[flavorId]) {
+    return PRODUCT_IMAGE_BY_KEY[flavorId];
+  }
+  return (
+    PRODUCT_IMAGE_BY_KEY[packId] ||
+    '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM.jpeg'
+  );
+}
+
 export function calculateSubtotal(items: CartItem[]): number {
   return items.reduce((sum, item) => {
     const pack = getPackById(item.packId);

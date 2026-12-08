@@ -16,6 +16,7 @@ import { CartItem, CheckoutFormData, PlacedOrder } from '../types';
 import {
   getPackById,
   getFlavorById,
+  getProductImage,
   calculateOrderSummary,
 } from '../utils/cart-rules';
 
@@ -154,7 +155,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </button>
 
           <div className="text-xl sm:text-2xl font-bold text-[#1F5C4A] font-sans tracking-wider">
-            MITHILA NATURALE CHECKOUT
+            AZ-OG MAKHANA CHECKOUT
           </div>
 
           <div className="flex items-center gap-1.5 text-xs text-[#166534] font-semibold">
@@ -612,7 +613,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   )}
                 </button>
                 <p className="text-[11px] text-center text-stone-500 mt-2">
-                  By clicking Complete Order, you agree to Mithila Naturale Terms of Service &amp; 100% Refund Policy.
+                  By clicking Complete Order, you agree to AZ-OG Makhana Terms of Service &amp; 100% Refund Policy.
                 </p>
               </div>
 
@@ -626,7 +627,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <h4 className="text-base font-bold text-[#1F5C4A] uppercase tracking-wider font-sans">
                     Order Summary ({summary.itemCount} items)
                   </h4>
-                  <span className="text-xs font-semibold text-[#FF7A00]">Mithila Naturale</span>
+                  <span className="text-xs font-semibold text-[#FF7A00]">AZ-OG Makhana</span>
                 </div>
 
                 {/* Items in order */}
@@ -641,8 +642,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       >
                         <div className="w-14 h-14 rounded-xl bg-stone-100 overflow-hidden shrink-0 border border-[#E7DFD4]">
                           <img
-                            src="/images/hero_makhana_packaging_1794312039925.jpg"
-                            alt="Packaging"
+                            src={getProductImage(item.packId, item.flavorId)}
+                            alt="AZ-OG Makhana Packaging"
                             className="w-full h-full object-cover"
                           />
                         </div>
@@ -761,7 +762,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <div className="p-4 bg-white rounded-2xl border-2 border-[#E7DFD4] text-xs space-y-2 text-stone-700">
                 <div className="flex items-center gap-2 text-[#1F5C4A] font-bold">
                   <ShieldCheck className="w-4 h-4 text-[#166534]" />
-                  <span>Mithila Naturale Crispness Guarantee</span>
+                  <span>AZ-OG Makhana Crispness Guarantee</span>
                 </div>
                 <p className="text-[11px] text-stone-600 leading-relaxed font-normal">
                   If you are not 100% satisfied with the fresh crunch or quality, we will provide a complete replacement or refund with zero return friction.

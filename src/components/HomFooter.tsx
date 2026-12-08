@@ -50,14 +50,14 @@ export const HomFooter: React.FC<HomFooterProps> = ({ onExploreCollection }) => 
       {/* Subtle ambient luxury gradient glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-72 bg-gradient-to-b from-[#183B2F]/25 via-transparent to-transparent pointer-events-none -z-0" />
 
-      {/* TIER 1: Top Editorial Callout matching live House of Makhana */}
+      {/* TIER 1: Top Editorial Callout */}
       <div className="border-b border-[#1C382D] bg-[#0E231B] relative z-10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 py-12 sm:py-16">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="space-y-3.5 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#16382B] border border-[#275341] text-[#C8A24A] text-xs font-semibold tracking-[0.2em] uppercase">
                 <Sparkles className="w-3.5 h-3.5 text-[#C8A24A]" />
-                <span>HOUSE OF MAKHANA / THE GOOD CRUNCH CLUB</span>
+                <span>AZ-OG MAKHANA / HEALTHY BITES, HAPPIER YOU</span>
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-[-0.03em] leading-tight">
                 Good things are <span className="italic font-serif font-normal text-[#F3DCBE]">better shared.</span>
@@ -143,15 +143,23 @@ export const HomFooter: React.FC<HomFooterProps> = ({ onExploreCollection }) => 
           
           {/* Brand Column (Col 1-4) */}
           <div className="lg:col-span-4 space-y-6">
-            <a href="#" className="inline-block" aria-label="House of Makhana Home">
+            <a
+              href="#"
+              className="inline-flex items-center gap-3 bg-[#FFFDF9] px-4 py-2.5 rounded-2xl shadow-lg border border-[#C8A24A]/40"
+              aria-label="AZ-OG Makhana Home"
+            >
               <img
-                src="/images/hom/logo_white.png"
-                alt="House of Makhana"
-                className="h-10 sm:h-11 w-auto object-contain brightness-105"
+                src="/AZ-OG%20Makhana%20FL-01.jpg"
+                alt="AZ-OG Makhana"
+                className="h-12 sm:h-14 w-auto object-contain"
               />
+              <div className="pr-1">
+                <p className="text-sm font-bold text-[#14532D] leading-tight">AZ-OG Makhana</p>
+                <p className="text-[11px] font-medium text-[#7A4B3A] leading-tight">Healthy Bites, Happier You</p>
+              </div>
             </a>
             <p className="text-sm text-[#EDEAE1] leading-relaxed font-normal max-w-sm">
-              We transform Makhana (Foxnuts) from its origin wetland ponds in Bihar to global tables, combining ancient harvesting craft with everyday guilt-free crunch.
+              AZ-OG Makhana brings farm-fresh Foxnuts from Bihar&apos;s pristine wetland ponds straight to homes and wholesale partners, combining pure nutrition with everyday guilt-free crunch.
             </p>
             
             {/* Direct Contact Details */}
@@ -160,15 +168,22 @@ export const HomFooter: React.FC<HomFooterProps> = ({ onExploreCollection }) => 
                 <div className="w-7 h-7 rounded-lg bg-[#142B22] border border-[#244C3C] flex items-center justify-center shrink-0">
                   <Mail className="w-3.5 h-3.5 text-[#C8A24A]" />
                 </div>
-                <a href="mailto:care@houseofmakhana.com" className="text-[#EDEAE1] hover:text-[#C8A24A] transition-colors font-medium">
-                  care@houseofmakhana.com
+                <a href="mailto:care@azogmakhana.com" className="text-[#EDEAE1] hover:text-[#C8A24A] transition-colors font-medium">
+                  care@azogmakhana.com
                 </a>
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-7 h-7 rounded-lg bg-[#142B22] border border-[#244C3C] flex items-center justify-center shrink-0">
                   <Phone className="w-3.5 h-3.5 text-[#C8A24A]" />
                 </div>
-                <span className="text-[#EDEAE1] font-medium">+91 98112 40590 (Mon–Sat 10am–7pm IST)</span>
+                <a
+                  href="https://wa.me/919667148928?text=Hello%20AZ-OG%20Makhana%20Team%2C%20I%20would%20like%20to%20enquire%20about%20your%20Makhana%20products%20and%20wholesale%20pricing."
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[#EDEAE1] hover:text-[#4ADE80] transition-colors font-medium"
+                >
+                  +91 9667148928 (WhatsApp &amp; Direct Enquiry)
+                </a>
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-7 h-7 rounded-lg bg-[#142B22] border border-[#244C3C] flex items-center justify-center shrink-0">
@@ -181,7 +196,7 @@ export const HomFooter: React.FC<HomFooterProps> = ({ onExploreCollection }) => 
             {/* Social Handles */}
             <div className="flex items-center gap-3 pt-2">
               <a
-                href="https://www.instagram.com/houseofmakhana"
+                href="https://www.instagram.com/azogmakhana"
                 target="_blank"
                 rel="noreferrer"
                 className="w-10 h-10 rounded-full bg-[#132A21] border border-[#234A3B] flex items-center justify-center hover:bg-[#C8A24A] hover:border-[#C8A24A] hover:text-[#0A1A14] transition-all duration-200 text-white shadow-sm"
@@ -303,7 +318,7 @@ export const HomFooter: React.FC<HomFooterProps> = ({ onExploreCollection }) => 
                   onClick={() => scrollToSection('our-story')} 
                   className="hover:text-white hover:translate-x-1 transition-all cursor-pointer text-left flex items-center gap-1.5"
                 >
-                  <span>The 4 HOM Standards</span>
+                  <span>The 4 AZ-OG Standards</span>
                 </button>
               </li>
               <li>
@@ -332,7 +347,7 @@ export const HomFooter: React.FC<HomFooterProps> = ({ onExploreCollection }) => 
               </li>
               <li>
                 <a 
-                  href="mailto:care@houseofmakhana.com" 
+                  href="mailto:care@azogmakhana.com" 
                   className="hover:text-white hover:translate-x-1 transition-all cursor-pointer text-left flex items-center gap-1.5"
                 >
                   <span>Concierge Support</span>
@@ -392,7 +407,7 @@ export const HomFooter: React.FC<HomFooterProps> = ({ onExploreCollection }) => 
         <div className="border-t border-[#1C382D] mt-14 pt-8 flex flex-col lg:flex-row items-center justify-between gap-6 text-xs text-[#C5D2CB]">
           
           <div className="flex items-center gap-3 text-center lg:text-left">
-            <p>© {new Date().getFullYear()} House of Makhana. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} AZ-OG Makhana. All rights reserved.</p>
             <span className="hidden sm:inline text-[#2A5241]">|</span>
             <p className="hidden sm:inline text-[#EDEAE1]">Crafted with care from the wetlands of Bihar to the world.</p>
           </div>

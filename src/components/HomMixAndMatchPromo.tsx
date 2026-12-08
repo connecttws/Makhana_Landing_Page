@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface HomMixAndMatchPromoProps {
   onApplyOffer: () => void;
@@ -19,10 +19,10 @@ export const HomMixAndMatchPromo: React.FC<HomMixAndMatchPromoProps> = ({
           {/* Left Column: Spacious Editorial Typography */}
           <div className="lg:col-span-6 space-y-6">
             
-            {/* Eyebrow matching House of Makhana */}
+            {/* Eyebrow */}
             <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#965E44]">
               <span className="w-2 h-2 rounded-full bg-[#965E44]" />
-              <span>THE HOM MIX &amp; MATCH EDIT</span>
+              <span>THE AZ-OG MIX &amp; MATCH EDIT</span>
             </div>
 
             {/* Headline with Serif Italic Accent */}
@@ -38,16 +38,17 @@ export const HomMixAndMatchPromo: React.FC<HomMixAndMatchPromoProps> = ({
             {/* CTA & Trust note */}
             <div className="pt-2 flex flex-wrap items-center gap-5">
               <button
+                type="button"
                 onClick={onApplyOffer}
-                className="px-8 py-3.5 text-xs sm:text-sm font-semibold text-white bg-[#1F5C4A] hover:bg-[#164638] rounded-full transition-all cursor-pointer shadow-md hover:shadow-xl flex items-center gap-2 uppercase tracking-wider group"
+                className="px-8 py-3.5 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all cursor-pointer shadow-[0_8px_22px_rgba(22,163,74,0.3)] hover:shadow-[0_10px_26px_rgba(22,163,74,0.4)] flex items-center gap-2.5 uppercase tracking-wider group"
               >
-                <span>Shop the offer</span>
-                <ArrowUpRight className="w-4 h-4 text-[#C8A24A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <WhatsAppIcon className="w-4.5 h-4.5 shrink-0" />
+                <span>Enquiry Now</span>
               </button>
 
               <span className="text-xs sm:text-sm text-[#666666] font-medium flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#1F5C4A]" />
-                Free shipping · Prepaid only
+                <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
+                Direct WhatsApp Quote · +91 9667148928
               </span>
             </div>
 
@@ -63,11 +64,11 @@ export const HomMixAndMatchPromo: React.FC<HomMixAndMatchPromoProps> = ({
             <div className="relative rounded-[32px] overflow-hidden bg-white border border-[#EBE4D8] shadow-xl hover:shadow-2xl transition-all duration-500 group">
               
               {/* Product Visual */}
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#FAF7F2] p-6 sm:p-8 flex items-center justify-center">
+              <div className="relative aspect-[4/4] overflow-hidden bg-[#F5DEC2] p-4 sm:p-6 flex items-center justify-center">
                 <img
-                  src="/images/hom/promo_buy2get1.jpg"
-                  alt="House of Makhana Special Offer - Buy 2 Get 1 Free"
-                  className="w-full h-full object-contain group-hover:scale-103 transition-transform duration-700 select-none"
+                  src="/images/ag-og/WhatsApp%20Image%202026-11-30%20at%2011.08.22%20AM.jpeg"
+                  alt="AZ-OG Makhana Special Offer - Buy 2 Get 1 Free"
+                  className="w-full h-full object-contain rounded-2xl group-hover:scale-103 transition-transform duration-700 select-none"
                   draggable={false}
                 />
               </div>

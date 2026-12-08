@@ -3,20 +3,20 @@ import Script from 'next/script';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Mithila Naturale — Artisanal Roasted Jumbo Fox Nuts (Makhana)',
+  title: 'AZ-OG Makhana — Healthy Bites, Happier You | Pure Mithila Fox Nuts',
   description:
-    'Premium, extra-crunchy wood-fire roasted Fox Nuts from Mithila. 0% palm oil, high protein, low GI, glazed in Spanish olive oil & Himalayan pink salt.',
+    'AZ-OG Makhana — Pure, extra-crunchy Jumbo Fox Nuts direct from farmers in Mithila. 0% trans fat, gluten free, sugar free, rich in nutrition & protein.',
   openGraph: {
-    title: 'Mithila Naturale — Artisanal Roasted Jumbo Fox Nuts',
+    title: 'AZ-OG Makhana — Healthy Bites, Happier You',
     description:
-      'Direct-from-source organic jumbo Fox Nuts. 0% palm oil, low GI (35), wood-fire roasted for pure crunch.',
+      'Direct-from-farmer jumbo Fox Nuts from Bihar. 0% trans fat, low GI, crisp & pure.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mithila Naturale — Artisanal Roasted Jumbo Fox Nuts',
+    title: 'AZ-OG Makhana — Healthy Bites, Happier You',
     description:
-      'Direct-from-source organic jumbo Fox Nuts. 0% palm oil, low GI (35), wood-fire roasted for pure crunch.',
+      'Direct-from-farmer jumbo Fox Nuts from Bihar. 0% trans fat, low GI, crisp & pure.',
   },
 };
 

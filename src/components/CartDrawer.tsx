@@ -15,6 +15,7 @@ import { CartItem } from '../types';
 import {
   getPackById,
   getFlavorById,
+  getProductImage,
   calculateOrderSummary,
   calculateFreeShippingProgress,
   FREE_SHIPPING_THRESHOLD,
@@ -120,7 +121,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <ShoppingBag className="w-12 h-12 text-stone-300 mx-auto" />
                 <p className="text-base font-black text-[#1A1A1A]">Your bag is empty</p>
                 <p className="text-xs text-[#666666] font-medium">
-                  Pick a fresh batch of Mithila Makhana to enjoy pure crunch.
+                  Pick a fresh batch of AZ-OG Makhana to enjoy pure crunch.
                 </p>
                 <button
                   onClick={onClose}
@@ -142,7 +143,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   >
                     <div className="w-16 h-16 rounded-xl bg-stone-100 overflow-hidden shrink-0 border border-[#F0E5D8]">
                       <img
-                        src="/images/hero_makhana_packaging_1794312039925.jpg"
+                        src={getProductImage(item.packId, item.flavorId)}
                         alt={pack.name}
                         className="w-full h-full object-cover"
                       />

@@ -38,7 +38,7 @@ const INITIAL_REVIEWS: ReviewItem[] = [
     rating: 5,
     date: '1 week ago',
     title: 'Olive oil roasting is on another level. Zero greasy film.',
-    comment: 'Most supermarket makhanas use cheap palm oil or refined sunflower oil. House of Makhana roasting in pure olive oil keeps it ultra crisp and clean. Peri Peri has just the right zesty paprika kick.',
+    comment: 'Most supermarket makhanas use cheap palm oil or refined sunflower oil. AZ-OG Makhana roasting in pure olive oil keeps it ultra crisp and clean. Peri Peri has just the right zesty paprika kick.',
     verifiedBuyer: true,
     packPurchased: 'Peri Peri Gourmet Makhana (200g)',
     category: 'flavor',

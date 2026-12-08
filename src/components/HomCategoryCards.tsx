@@ -24,11 +24,11 @@ export const HomCategoryCards: React.FC = () => {
           
           {/* Card 1: Flavored Makhanas */}
           <div className="group relative rounded-[22px] overflow-hidden bg-white border border-[#F0E5D8] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-            <div className="relative aspect-[4/3] sm:aspect-[16/11] overflow-hidden bg-stone-100">
+            <div className="relative aspect-[4/4] sm:aspect-[5/4] overflow-hidden bg-[#F5ECE0] flex items-center justify-center p-3 sm:p-4">
               <img
-                src="/images/hom/cat_flavored.jpg"
-                alt="Flavored Makhanas"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                src="/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM.jpeg"
+                alt="AZ-OG Zyest Makhana Pouch"
+                className="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-xs px-3 py-1 rounded-full text-xs font-semibold text-[#1F5C4A]">
                 Roasted in Olive Oil
@@ -57,11 +57,11 @@ export const HomCategoryCards: React.FC = () => {
 
           {/* Card 2: Raw Makhanas */}
           <div className="group relative rounded-[22px] overflow-hidden bg-white border border-[#F0E5D8] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-            <div className="relative aspect-[4/3] sm:aspect-[16/11] overflow-hidden bg-stone-100">
+            <div className="relative aspect-[4/4] sm:aspect-[5/4] overflow-hidden bg-[#F5ECE0] flex items-center justify-center p-3 sm:p-4">
               <img
-                src="/images/hom/cat_raw.jpg"
-                alt="Raw Makhanas"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                src="/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM%20(1).jpeg"
+                alt="AZ-OG Phool Makhana Raw Pack"
+                className="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-xs px-3 py-1 rounded-full text-xs font-semibold text-[#C8A24A]">
                 Grade 6+ Jumbo Seeds

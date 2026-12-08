@@ -15,7 +15,7 @@ const FAQS: FAQItem[] = [
   {
     id: 'faq-1',
     category: 'sourcing',
-    question: 'Where is House of Makhana sourced from, and what makes it special?',
+    question: 'Where is AZ-OG Makhana sourced from, and what makes it special?',
     answer: 'All our makhana is harvested directly from certified indigenous Mallah farmer cooperatives in the wetlands (pokhars) of Madhubani and Darbhanga, Northern Bihar. This region produces 90% of the world’s makhana and holds Govt. GI Tag #842. We strictly grade our harvest to Grade 6+ Soot (the largest, roundest size) and eliminate all bitter black seed coats.',
     highlight: 'Govt. GI Tag #842 Certified Single-Origin',
   },
@@ -29,7 +29,7 @@ const FAQS: FAQItem[] = [
   {
     id: 'faq-3',
     category: 'diet',
-    question: 'Is House of Makhana suitable for fasting (Vrat) and diabetics?',
+    question: 'Is AZ-OG Makhana suitable for fasting (Vrat) and diabetics?',
     answer: 'Yes! Both our raw makhana and Himalayan Salt & Pepper roasted varieties are 100% Satvik and permissible during Navratri, Ekadashi, and Maha Shivratri fasts. With a low glycemic index (GI), zero cholesterol, and rich natural magnesium and calcium, makhana is widely recommended by endocrinologists for blood sugar and weight management.',
     highlight: 'Vrat Permissible & Low Glycemic Index',
   },
@@ -172,20 +172,20 @@ export const FAQSection: React.FC = () => {
 
           <div className="flex items-center gap-3 shrink-0">
             <a
-              href="mailto:care@houseofmakhana.com"
+              href="mailto:care@azogmakhana.com"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-stone-300 text-xs font-semibold text-[#2A2A2A] hover:border-[#1F5C4A] hover:text-[#1F5C4A] transition-colors bg-white shadow-2xs"
             >
               <Mail className="w-3.5 h-3.5 text-[#1F5C4A]" />
               <span>Email Us</span>
             </a>
             <a
-              href="https://wa.me/919811240590"
+              href="https://wa.me/919667148928?text=Hello%20AZ-OG%20Makhana%20Team%2C%20I%20would%20like%20to%20enquire%20about%20your%20Makhana%20products%20and%20pricing."
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#1F5C4A] text-white text-xs font-semibold hover:bg-[#164638] transition-colors shadow-xs"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#15803D] to-[#16A34A] text-white text-xs font-bold hover:from-[#166534] hover:to-[#15803D] transition-all shadow-sm"
             >
-              <MessageCircle className="w-3.5 h-3.5 text-[#C8A24A]" />
-              <span>WhatsApp</span>
+              <MessageCircle className="w-3.5 h-3.5 text-white" />
+              <span>Enquiry on WhatsApp</span>
             </a>
           </div>
         </div>

@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState } from 'react';
-import { ShoppingBag, Check, Zap, Star } from 'lucide-react';
+import React from 'react';
+import { Star } from 'lucide-react';
+import { EnquiryContext } from '../utils/whatsapp';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface HomFeaturedCollectionProps {
-  onAddToCart: (packId: string, flavorId: string) => void;
-  onQuickBuy: (packId: string, flavorId: string) => void;
+  onEnquiry: (context: EnquiryContext) => void;
 }
 
 const RAW_PRODUCTS = [
@@ -17,9 +18,7 @@ const RAW_PRODUCTS = [
     regularPrice: 1198,
     unitPrice: 'Rs. 1,498/kg',
     badge: 'Sale · 37% OFF',
-    image: '/images/hom/prod_raw_pack2.png',
-    packId: 'raw-pack-2',
-    flavorId: 'raw-jumbo',
+    image: '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM.jpeg',
     rating: 4.9,
   },
   {
@@ -30,9 +29,7 @@ const RAW_PRODUCTS = [
     regularPrice: 2995,
     unitPrice: 'Rs. 1,519/kg',
     badge: 'Best Value · Save ₹1,096',
-    image: '/images/hom/prod_raw_pack5.png',
-    packId: 'raw-pack-5',
-    flavorId: 'raw-jumbo',
+    image: '/images/ag-og/WhatsApp%20Image%202026-11-30%20at%2011.08.22%20AM.jpeg',
     rating: 5.0,
   },
   {
@@ -43,9 +40,7 @@ const RAW_PRODUCTS = [
     regularPrice: 599,
     unitPrice: 'Rs. 1,596/kg',
     badge: 'Single Pouch',
-    image: '/images/hom/prod_raw_single.png',
-    packId: 'raw-single',
-    flavorId: 'raw-jumbo',
+    image: '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.35%20AM.jpeg',
     rating: 4.8,
   },
   {
@@ -56,33 +51,22 @@ const RAW_PRODUCTS = [
     regularPrice: 2396,
     unitPrice: 'Rs. 1,499/kg',
     badge: 'Sale · Save ₹897',
-    image: '/images/hom/prod_raw_pack4.png',
-    packId: 'raw-pack-4',
-    flavorId: 'raw-jumbo',
+    image: '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM%20(1).jpeg',
     rating: 4.9,
   },
 ];
 
 export const HomFeaturedCollection: React.FC<HomFeaturedCollectionProps> = ({
-  onAddToCart,
-  onQuickBuy,
+  onEnquiry,
 }) => {
-  const [addedId, setAddedId] = useState<string | null>(null);
-
-  const handleAdd = (p: typeof RAW_PRODUCTS[0]) => {
-    onAddToCart(p.packId, p.flavorId);
-    setAddedId(p.id);
-    setTimeout(() => setAddedId(null), 1800);
-  };
-
   return (
     <section id="premium-raw" className="py-14 sm:py-20 lg:py-24 bg-[#FFF8F1] border-b border-[#F0E5D8]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         
-        {/* Section Header matching House of Makhana */}
+        {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-2">
           <p className="text-xs uppercase tracking-[0.18em] font-semibold text-[#8C5338]">
-            THE HOM EDIT
+            THE AZ-OG EDIT
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#111111] tracking-[-1.4px] leading-tight">
             Premium Raw Makhana
@@ -96,7 +80,6 @@ export const HomFeaturedCollection: React.FC<HomFeaturedCollectionProps> = ({
         {/* 4 Product Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {RAW_PRODUCTS.map((prod) => {
-            const isAdded = addedId === prod.id;
             const savings = prod.regularPrice - prod.salePrice;
 
             return (
@@ -105,11 +88,11 @@ export const HomFeaturedCollection: React.FC<HomFeaturedCollectionProps> = ({
                 className="group relative rounded-[20px] bg-white border border-[#F0E5D8] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300"
               >
                 {/* Product Image Box */}
-                <div className="relative aspect-square p-6 flex items-center justify-center bg-stone-50/60 overflow-hidden">
+                <div className="relative aspect-[4/5] bg-[#FAF4EC] overflow-hidden">
                   <img
                     src={prod.image}
                     alt={prod.name}
-                    className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
 
                   {/* Sale Tag Badge */}
@@ -132,7 +115,7 @@ export const HomFeaturedCollection: React.FC<HomFeaturedCollectionProps> = ({
                     <span className="text-[11px] uppercase tracking-wider text-stone-500 font-medium">
                       {prod.weight}
                     </span>
-                    <h3 className="text-base sm:text-lg font-semibold text-[#111111] group-hover:text-[#1F5C4A] transition-colors leading-snug">
+                    <h3 className="text-base sm:text-lg font-semibold text-[#111111] group-hover:text-[#15803D] transition-colors leading-snug">
                       {prod.name}
                     </h3>
                     <p className="text-[11px] text-[#6B635C] font-normal">
@@ -140,7 +123,7 @@ export const HomFeaturedCollection: React.FC<HomFeaturedCollectionProps> = ({
                     </p>
                   </div>
 
-                  {/* Price & Actions */}
+                  {/* Price & Green Enquiry Now Action */}
                   <div className="space-y-3 pt-2 border-t border-[#F5ECE0]">
                     <div className="flex items-baseline justify-between">
                       <div className="flex items-baseline gap-2">
@@ -151,37 +134,28 @@ export const HomFeaturedCollection: React.FC<HomFeaturedCollectionProps> = ({
                           Rs. {prod.regularPrice}.00
                         </span>
                       </div>
-                      <span className="text-[11px] font-semibold text-[#1F5C4A]">
+                      <span className="text-[11px] font-semibold text-[#15803D]">
                         Save ₹{savings}
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 pt-1">
-                      <button
-                        onClick={() => handleAdd(prod)}
-                        className="w-full py-2.5 px-3 text-xs font-semibold uppercase tracking-wider text-[#1F5C4A] bg-[#FFF8F1] border border-[#1F5C4A] rounded-full hover:bg-[#1F5C4A] hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
-                      >
-                        {isAdded ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 stroke-[3]" />
-                            <span>Added!</span>
-                          </>
-                        ) : (
-                          <>
-                            <ShoppingBag className="w-3.5 h-3.5" />
-                            <span>Add to cart</span>
-                          </>
-                        )}
-                      </button>
-
-                      <button
-                        onClick={() => onQuickBuy(prod.packId, prod.flavorId)}
-                        className="w-full py-2.5 px-3 text-xs font-semibold uppercase tracking-wider text-white bg-[#1F5C4A] hover:bg-[#164638] rounded-full transition-all flex items-center justify-center gap-1 cursor-pointer shadow-xs"
-                      >
-                        <Zap className="w-3.5 h-3.5 fill-[#FFB872] text-[#FFB872]" />
-                        <span>Buy Now</span>
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onEnquiry({
+                          productName: prod.name,
+                          packWeight: prod.weight,
+                          price: prod.salePrice,
+                          badge: prod.badge,
+                          image: prod.image,
+                          defaultQuantity: '10 KG (Wholesale Min.)',
+                        })
+                      }
+                      className="w-full py-3 px-4 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_6px_18px_rgba(22,163,74,0.28)] hover:shadow-[0_8px_22px_rgba(22,163,74,0.38)] hover:-translate-y-0.5"
+                    >
+                      <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                      <span>Enquiry Now</span>
+                    </button>
                   </div>
 
                 </div>

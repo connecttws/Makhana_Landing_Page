@@ -56,7 +56,7 @@ export const HomStandardCare: React.FC = () => {
           
           <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#965E44]">
             <span className="w-2 h-2 rounded-full bg-[#965E44]" />
-            <span>THE HOM STANDARD</span>
+            <span>THE AZ-OG STANDARD</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-[#111111] tracking-[-0.03em] leading-tight">
@@ -111,7 +111,7 @@ export const HomStandardCare: React.FC = () => {
             href="#pokhars-story"
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#965E44] border-b-2 border-[#965E44] pb-0.5 hover:text-[#1F5C4A] hover:border-[#1F5C4A] transition-colors cursor-pointer group"
           >
-            <span>Get to know HOM</span>
+            <span>Get to know AZ-OG</span>
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>
         </div>

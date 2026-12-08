@@ -63,7 +63,7 @@ export const HomPokharsStory: React.FC = () => {
           </h2>
 
           <p className="text-sm sm:text-lg text-[#555555] font-normal leading-relaxed pt-1 max-w-2xl mx-auto">
-            House of Makhana sources directly from Mallah farming cooperatives in Bihar with no middlemen — ensuring fair living prices, sustainable wetland ecology, and pure ancestral single-origin crunch.
+            AZ-OG Makhana sources directly from Mallah farming cooperatives in Bihar with no middlemen — ensuring fair living prices, sustainable wetland ecology, and pure ancestral single-origin crunch.
           </p>
         </div>
 
