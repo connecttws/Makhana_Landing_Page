@@ -1,15 +1,15 @@
 "use client";
 
 import React from 'react';
-import { WhatsAppIcon } from './WhatsAppIcon';
-import { getDirectWhatsAppUrl } from '../utils/whatsapp';
+import { ArrowRight } from 'lucide-react';
 
-export const HomMixAndMatchPromo: React.FC = () => {
-  const whatsappUrl = getDirectWhatsAppUrl({
-    productName: 'Buy 2 Get 1 Free — Mix & Match Combo',
-    packWeight: 'Mixed Raw & Flavoured Packs',
-    defaultQuantity: 'Mix & Match / Wholesale Offer',
-  });
+interface HomMixAndMatchPromoProps {
+  onGetQuote?: (productName?: string) => void;
+}
+
+export const HomMixAndMatchPromo: React.FC<HomMixAndMatchPromoProps> = ({
+  onGetQuote,
+}) => {
   return (
     <section id="mix-and-match" className="py-16 sm:py-24 bg-[#FFF8F1] border-b border-[#F0E5D8] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
@@ -38,24 +38,28 @@ export const HomMixAndMatchPromo: React.FC = () => {
             {/* CTA & Trust note */}
             <div className="pt-2 flex flex-wrap items-center gap-5">
               <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#get-quote"
+                onClick={(e) => {
+                  if (onGetQuote) {
+                    e.preventDefault();
+                    onGetQuote('Buy 2 Get 1 Free — Mix & Match Wholesale Offer');
+                  }
+                }}
                 className="px-8 py-3.5 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all cursor-pointer shadow-[0_8px_22px_rgba(22,163,74,0.3)] hover:shadow-[0_10px_26px_rgba(22,163,74,0.4)] flex items-center gap-2.5 uppercase tracking-wider group"
               >
-                <WhatsAppIcon className="w-4.5 h-4.5 shrink-0" />
-                <span>Enquiry Now</span>
+                <span>Get Quote</span>
+                <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
               </a>
 
               <span className="text-xs sm:text-sm text-[#666666] font-medium flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
-                Direct WhatsApp Quote · +91 9667148928
+                Direct Farmer Pricing · +91 9667148928
               </span>
             </div>
 
             {/* Sub-disclaimer */}
             <p className="text-xs text-stone-400 font-normal pt-1">
-              One free eligible item per order. The lowest-priced eligible product is discounted automatically.
+              One free eligible item per order. Available across retail combos and wholesale bulk orders.
             </p>
 
           </div>
@@ -74,7 +78,7 @@ export const HomMixAndMatchPromo: React.FC = () => {
                 />
               </div>
 
-              {/* Docked 3-Step Bottom Bar matching live site */}
+              {/* Docked 3-Step Bottom Bar */}
               <div className="grid grid-cols-3 border-t border-[#EBE4D8] bg-[#FAF8F5] divide-x divide-[#EBE4D8]">
                 <div className="p-3.5 sm:p-5 flex items-center gap-2.5">
                   <span className="text-xs sm:text-sm font-bold text-[#965E44] tabular-nums">01</span>

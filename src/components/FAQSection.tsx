@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState } from 'react';
-import { ChevronDown, MessageCircle, Mail, Phone, Sparkles } from 'lucide-react';
+import { ChevronDown, Mail, Sparkles } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface FAQItem {
   id: string;
-  category: 'all' | 'sourcing' | 'roasting' | 'diet' | 'shipping';
+  category: 'wholesale' | 'products' | 'distribution';
   question: string;
   answer: string;
   highlight?: string;
@@ -14,45 +15,67 @@ interface FAQItem {
 const FAQS: FAQItem[] = [
   {
     id: 'faq-1',
-    category: 'sourcing',
-    question: 'Where is AZ-OG Makhana sourced from, and what makes it special?',
-    answer: 'All our makhana is harvested directly from certified indigenous Mallah farmer cooperatives in the wetlands (pokhars) of Madhubani and Darbhanga, Northern Bihar. This region produces 90% of the world’s makhana and holds Govt. GI Tag #842. We strictly grade our harvest to Grade 6+ Soot (the largest, roundest size) and eliminate all bitter black seed coats.',
-    highlight: 'Govt. GI Tag #842 Certified Single-Origin',
+    category: 'wholesale',
+    question: 'Does AZ-OG Makhana offer wholesale supply?',
+    answer:
+      'Yes. We welcome wholesale enquiries from distributors, retailers, supermarkets, dry fruit stores, food brands and bulk buyers.',
+    highlight: 'Direct Farmer-to-Business Wholesale',
   },
   {
     id: 'faq-2',
-    category: 'roasting',
-    question: 'What cooking oils do you use for roasting?',
-    answer: 'We roast exclusively in 100% pure Spanish extra virgin olive oil and unadulterated cold-pressed oils. We NEVER use palm oil, hydrogenated fats, artificial flavoring powders, or chemical preservatives. Our raw makhana is completely unroasted and sun-dried, ready for your own ghee or air-fryer recipe.',
-    highlight: 'Zero Palm Oil · 100% Olive Oil Roasted',
+    category: 'products',
+    question: 'What types of makhana are available for wholesale?',
+    answer:
+      'We offer premium raw makhana and a selection of flavoured makhana. Product availability and specifications can be discussed with our team.',
+    highlight: 'Raw & Flavoured Varieties',
   },
   {
     id: 'faq-3',
-    category: 'diet',
-    question: 'Is AZ-OG Makhana suitable for fasting (Vrat) and diabetics?',
-    answer: 'Yes! Both our raw makhana and Himalayan Salt & Pepper roasted varieties are 100% Satvik and permissible during Navratri, Ekadashi, and Maha Shivratri fasts. With a low glycemic index (GI), zero cholesterol, and rich natural magnesium and calcium, makhana is widely recommended by endocrinologists for blood sugar and weight management.',
-    highlight: 'Vrat Permissible & Low Glycemic Index',
+    category: 'wholesale',
+    question: 'What is the minimum order quantity (MOQ)?',
+    answer:
+      'MOQ depends on the product category and packaging requirements. Contact our team to discuss your order quantity.',
+    highlight: 'Flexible Bulk Order Quantities',
   },
   {
     id: 'faq-4',
-    category: 'sourcing',
-    question: 'What is the shelf life, and how should I store it?',
-    answer: 'Our pouches are nitrogen-flushed and sealed in multi-layer barrier foil to lock out moisture and oxygen, providing a 9-month shelf life from the date of manufacture. Once opened, simply zip the pouch tight or transfer to an airtight container in a cool, dry place to maintain maximum crunch.',
-    highlight: '9 Months Freshness · Nitrogen Flushed',
+    category: 'wholesale',
+    question: 'Do you provide bulk pricing?',
+    answer:
+      'Yes. We share wholesale pricing based on product selection, order quantity, and packaging requirements.',
+    highlight: 'Tiered Volume Quotations',
   },
   {
     id: 'faq-5',
-    category: 'shipping',
-    question: 'How does the Buy 2 Get 1 Free & wholesale offer work?',
-    answer: 'Simply tap Enquiry Now on any 3 products or send us your mix selection on WhatsApp. Our team will apply the Buy 2 Get 1 offer or share custom bulk wholesale rates for orders of 10 KG and above.',
-    highlight: 'Auto-Applied at Checkout · Free Express Shipping',
+    category: 'products',
+    question: 'Can I order flavoured makhana in bulk?',
+    answer:
+      'Yes. You can enquire about our available flavours, including Peri Peri, Cream & Onion, Achari Mango, Pudina Masala and Himalayan Salt & Pepper.',
+    highlight: '5 Signature Roasted Flavours',
   },
   {
     id: 'faq-6',
-    category: 'shipping',
-    question: 'How long does delivery take across India?',
-    answer: 'We dispatch all orders within 24 hours from our Delhi & Mithila fulfillment centers via premium express couriers (Bluedart, Delhivery, DTDC). Metro deliveries arrive within 2–3 business days, while rest of India takes 4–5 business days with full end-to-end SMS tracking.',
-    highlight: '24-Hour Dispatch · End-to-End Tracking',
+    category: 'products',
+    question: 'Do you offer private-label makhana?',
+    answer:
+      'We welcome private-label and customised packaging enquiries. Share your requirements to discuss available options.',
+    highlight: 'Custom & Private-Label Packaging',
+  },
+  {
+    id: 'faq-7',
+    category: 'distribution',
+    question: 'Do you supply across India?',
+    answer:
+      'We accept wholesale enquiries from businesses across India. Delivery timelines and shipping arrangements are discussed during order confirmation.',
+    highlight: 'Pan-India Wholesale Logistics',
+  },
+  {
+    id: 'faq-8',
+    category: 'distribution',
+    question: 'How can I become a distributor of AZ-OG Makhana?',
+    answer:
+      'Share your business details and location through our enquiry form or WhatsApp. Our team will discuss the available distribution opportunities.',
+    highlight: 'Partner & Distributor Program',
   },
 ];
 
@@ -60,9 +83,10 @@ export const FAQSection: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>('faq-1');
   const [activeCategory, setActiveCategory] = useState<string>('all');
 
-  const filteredFaqs = activeCategory === 'all'
-    ? FAQS
-    : FAQS.filter((f) => f.category === activeCategory);
+  const filteredFaqs =
+    activeCategory === 'all'
+      ? FAQS
+      : FAQS.filter((f) => f.category === activeCategory);
 
   const toggle = (id: string) => {
     setOpenId(openId === id ? null : id);
@@ -72,7 +96,7 @@ export const FAQSection: React.FC = () => {
     <section id="faq" className="py-16 sm:py-24 bg-[#FFF8F1] border-b border-[#F0E5D8]">
       <div className="max-w-4xl mx-auto px-6 sm:px-8 space-y-12">
         
-        {/* Section Header matching House of Makhana */}
+        {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#965E44]">
             <span className="w-2 h-2 rounded-full bg-[#965E44]" />
@@ -84,7 +108,7 @@ export const FAQSection: React.FC = () => {
           </h2>
 
           <p className="text-sm sm:text-base text-[#6B635C] font-normal leading-relaxed pt-1">
-            Everything you need to know about our sourcing, roasting oils, dietary safety, and orders.
+            Everything you need to know about wholesale supply, bulk orders, private-label packaging, and distribution.
           </p>
         </div>
 
@@ -92,10 +116,9 @@ export const FAQSection: React.FC = () => {
         <div className="flex flex-wrap items-center justify-center gap-2">
           {[
             { id: 'all', label: 'All Questions' },
-            { id: 'sourcing', label: 'Sourcing & Quality' },
-            { id: 'roasting', label: 'Roasting & Oils' },
-            { id: 'diet', label: 'Health & Fasting' },
-            { id: 'shipping', label: 'Offers & Delivery' },
+            { id: 'wholesale', label: 'Wholesale & Pricing' },
+            { id: 'products', label: 'Products & Packaging' },
+            { id: 'distribution', label: 'Supply & Distribution' },
           ].map((cat) => (
             <button
               key={cat.id}
@@ -130,15 +153,21 @@ export const FAQSection: React.FC = () => {
                   className="w-full py-5 px-6 sm:px-7 text-left flex items-center justify-between gap-4 cursor-pointer group"
                   aria-expanded={isOpen}
                 >
-                  <span className={`text-sm sm:text-base font-bold transition-colors ${
-                    isOpen ? 'text-[#1F5C4A]' : 'text-[#111111] group-hover:text-[#1F5C4A]'
-                  }`}>
+                  <span
+                    className={`text-sm sm:text-base font-bold transition-colors ${
+                      isOpen ? 'text-[#1F5C4A]' : 'text-[#111111] group-hover:text-[#1F5C4A]'
+                    }`}
+                  >
                     {faq.question}
                   </span>
 
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
-                    isOpen ? 'bg-[#1F5C4A] text-white rotate-180' : 'bg-[#FAF6F0] text-stone-600 group-hover:bg-[#1F5C4A] group-hover:text-white'
-                  }`}>
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                      isOpen
+                        ? 'bg-[#1F5C4A] text-white rotate-180'
+                        : 'bg-[#FAF6F0] text-stone-600 group-hover:bg-[#1F5C4A] group-hover:text-white'
+                    }`}
+                  >
                     <ChevronDown className="w-4 h-4" />
                   </div>
                 </button>
@@ -159,14 +188,14 @@ export const FAQSection: React.FC = () => {
           })}
         </div>
 
-        {/* Makhana Concierge Assistance Box */}
+        {/* Concierge Assistance Box */}
         <div className="rounded-[26px] bg-white border border-[#EBE4D8] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
           <div className="space-y-1 text-center sm:text-left">
             <h4 className="text-base font-bold text-[#111111]">
-              Still have a question about our harvest?
+              Looking for bulk pricing or dealership details?
             </h4>
             <p className="text-xs text-stone-500">
-              Our direct customer concierge in Delhi &amp; Mithila is available Mon–Sat (10am–7pm).
+              Our wholesale &amp; distributor desk is available Mon–Sat (10am–7pm IST).
             </p>
           </div>
 
@@ -179,13 +208,13 @@ export const FAQSection: React.FC = () => {
               <span>Email Us</span>
             </a>
             <a
-              href="https://wa.me/919667148928?text=Hi%2C%20I%20want%20to%20buy%20Makhana.%20Please%20share%20product%20details%20and%20pricing."
+              href="https://wa.me/919667148928?text=Hi%2C%20I%20want%20to%20buy%20Makhana.%20Please%20share%20wholesale%20details%20and%20pricing."
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#15803D] to-[#16A34A] text-white text-xs font-bold hover:from-[#166534] hover:to-[#15803D] transition-all shadow-sm"
             >
-              <MessageCircle className="w-3.5 h-3.5 text-white" />
-              <span>Enquiry on WhatsApp</span>
+              <WhatsAppIcon className="w-3.5 h-3.5 text-white shrink-0" />
+              <span>Chat on WhatsApp</span>
             </a>
           </div>
         </div>

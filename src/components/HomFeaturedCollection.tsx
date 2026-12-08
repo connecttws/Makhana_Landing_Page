@@ -1,9 +1,11 @@
 "use client";
 
 import React from 'react';
-import { Star } from 'lucide-react';
-import { getDirectWhatsAppUrl } from '../utils/whatsapp';
-import { WhatsAppIcon } from './WhatsAppIcon';
+import { Star, ArrowRight } from 'lucide-react';
+
+interface HomFeaturedCollectionProps {
+  onGetQuote?: (productName?: string) => void;
+}
 
 const RAW_PRODUCTS = [
   {
@@ -44,7 +46,9 @@ const RAW_PRODUCTS = [
   },
 ];
 
-export const HomFeaturedCollection: React.FC = () => {
+export const HomFeaturedCollection: React.FC<HomFeaturedCollectionProps> = ({
+  onGetQuote,
+}) => {
   return (
     <section id="premium-raw" className="py-14 sm:py-20 lg:py-24 bg-[#FFF8F1] border-b border-[#F0E5D8]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
@@ -65,70 +69,67 @@ export const HomFeaturedCollection: React.FC = () => {
 
         {/* 4 Product Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          {RAW_PRODUCTS.map((prod) => {
-            const whatsappUrl = getDirectWhatsAppUrl({
-              productName: prod.name,
-              packWeight: prod.weight,
-            });
+          {RAW_PRODUCTS.map((prod) => (
+            <div
+              key={prod.id}
+              className="group relative rounded-[20px] bg-white border border-[#F0E5D8] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300"
+            >
+              {/* Product Image Box */}
+              <div className="relative aspect-[4/5] bg-[#FAF4EC] overflow-hidden">
+                <img
+                  src={prod.image}
+                  alt={prod.name}
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
 
-            return (
-              <div
-                key={prod.id}
-                className="group relative rounded-[20px] bg-white border border-[#F0E5D8] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300"
-              >
-                {/* Product Image Box */}
-                <div className="relative aspect-[4/5] bg-[#FAF4EC] overflow-hidden">
-                  <img
-                    src={prod.image}
-                    alt={prod.name}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-
-                  {/* Tag Badge */}
-                  <div className="absolute top-3.5 left-3.5">
-                    <span className="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#DBE9E0] text-[#1F5C4A]">
-                      {prod.badge}
-                    </span>
-                  </div>
-
-                  {/* Rating */}
-                  <div className="absolute top-3.5 right-3.5 flex items-center gap-1 bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded-full text-[11px] font-semibold text-stone-700 shadow-2xs">
-                    <Star className="w-3 h-3 fill-[#C8A24A] text-[#C8A24A]" />
-                    <span>{prod.rating}</span>
-                  </div>
+                {/* Tag Badge */}
+                <div className="absolute top-3.5 left-3.5">
+                  <span className="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#DBE9E0] text-[#1F5C4A]">
+                    {prod.badge}
+                  </span>
                 </div>
 
-                {/* Info Container */}
-                <div className="p-5 flex flex-col flex-1 justify-between bg-white border-t border-[#F5ECE0]">
-                  <div className="space-y-1.5 mb-5">
-                    <span className="text-[11px] uppercase tracking-wider text-stone-500 font-medium">
-                      {prod.weight}
-                    </span>
-                    <h3 className="text-base sm:text-lg font-semibold text-[#111111] group-hover:text-[#15803D] transition-colors leading-snug">
-                      {prod.name}
-                    </h3>
-                    <p className="text-xs text-[#6B635C] font-normal">
-                      {prod.subtitle}
-                    </p>
-                  </div>
-
-                  {/* Green Enquiry Now Action */}
-                  <div className="pt-3 border-t border-[#F5ECE0]">
-                    <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-3 px-4 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_6px_18px_rgba(22,163,74,0.28)] hover:shadow-[0_8px_22px_rgba(22,163,74,0.38)] hover:-translate-y-0.5"
-                    >
-                      <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                      <span>Enquiry Now</span>
-                    </a>
-                  </div>
-
+                {/* Rating */}
+                <div className="absolute top-3.5 right-3.5 flex items-center gap-1 bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded-full text-[11px] font-semibold text-stone-700 shadow-2xs">
+                  <Star className="w-3 h-3 fill-[#C8A24A] text-[#C8A24A]" />
+                  <span>{prod.rating}</span>
                 </div>
               </div>
-            );
-          })}
+
+              {/* Info Container */}
+              <div className="p-5 flex flex-col flex-1 justify-between bg-white border-t border-[#F5ECE0]">
+                <div className="space-y-1.5 mb-5">
+                  <span className="text-[11px] uppercase tracking-wider text-stone-500 font-medium">
+                    {prod.weight}
+                  </span>
+                  <h3 className="text-base sm:text-lg font-semibold text-[#111111] group-hover:text-[#15803D] transition-colors leading-snug">
+                    {prod.name}
+                  </h3>
+                  <p className="text-xs text-[#6B635C] font-normal">
+                    {prod.subtitle}
+                  </p>
+                </div>
+
+                {/* Green Get Quote Action */}
+                <div className="pt-3 border-t border-[#F5ECE0]">
+                  <a
+                    href="#get-quote"
+                    onClick={(e) => {
+                      if (onGetQuote) {
+                        e.preventDefault();
+                        onGetQuote(`${prod.name} (${prod.weight})`);
+                      }
+                    }}
+                    className="w-full py-3 px-4 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_6px_18px_rgba(22,163,74,0.28)] hover:shadow-[0_8px_22px_rgba(22,163,74,0.38)] hover:-translate-y-0.5"
+                  >
+                    <span>Get Quote</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          ))}
         </div>
 
       </div>

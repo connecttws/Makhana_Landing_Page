@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { getDirectWhatsAppUrl } from '../utils/whatsapp';
-import { WhatsAppIcon } from './WhatsAppIcon';
+import { ChevronLeft, ChevronRight, Pause, Play, ArrowRight } from 'lucide-react';
+
+interface HomSignatureFlavorsProps {
+  onGetQuote?: (productName?: string) => void;
+}
 
 const SIGNATURE_FLAVORS = [
   {
@@ -48,7 +50,9 @@ const SIGNATURE_FLAVORS = [
   },
 ];
 
-export const HomSignatureFlavors: React.FC = () => {
+export const HomSignatureFlavors: React.FC<HomSignatureFlavorsProps> = ({
+  onGetQuote,
+}) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [visibleCount, setVisibleCount] = useState(3);
@@ -221,16 +225,17 @@ export const HomSignatureFlavors: React.FC = () => {
                         </p>
 
                         <a
-                          href={getDirectWhatsAppUrl({
-                            productName: `${flavor.name} Roasted Makhana`,
-                            packWeight: flavor.weight,
-                          })}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          href="#get-quote"
+                          onClick={(e) => {
+                            if (onGetQuote) {
+                              e.preventDefault();
+                              onGetQuote(`${flavor.name} Roasted Makhana (${flavor.weight})`);
+                            }
+                          }}
                           className="w-full py-3 px-4 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_6px_18px_rgba(22,163,74,0.28)] hover:shadow-[0_8px_22px_rgba(22,163,74,0.38)] hover:-translate-y-0.5"
                         >
-                          <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                          <span>Enquiry Now</span>
+                          <span>Get Quote</span>
+                          <ArrowRight className="w-4 h-4 shrink-0" />
                         </a>
                       </div>
 

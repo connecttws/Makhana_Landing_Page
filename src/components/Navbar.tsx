@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
-import { WhatsAppIcon } from './WhatsAppIcon';
-import { getDirectWhatsAppUrl } from '../utils/whatsapp';
+import { ChevronDown, Menu, X, FileText } from 'lucide-react';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onGetQuote?: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onGetQuote }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -77,16 +79,20 @@ export const Navbar: React.FC = () => {
           </a>
         </nav>
 
-        {/* Right Corner Compact Green Enquiry Now CTA */}
+        {/* Right Corner Compact Green Get Quote CTA */}
         <div className="flex items-center gap-2.5 shrink-0 lg:pl-4">
           <a
-            href={getDirectWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#get-quote"
+            onClick={(e) => {
+              if (onGetQuote) {
+                e.preventDefault();
+                onGetQuote();
+              }
+            }}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#15803D] to-[#16A34A] hover:from-[#166534] hover:to-[#15803D] text-white text-[11px] font-bold uppercase tracking-wider shadow-sm hover:shadow transition-all cursor-pointer whitespace-nowrap shrink-0"
           >
-            <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
-            <span>Enquiry Now</span>
+            <FileText className="w-3.5 h-3.5 shrink-0" />
+            <span>Get Quote</span>
           </a>
 
           {/* Mobile hamburger menu toggle */}
