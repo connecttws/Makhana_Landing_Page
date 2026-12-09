@@ -11,8 +11,12 @@ import { HomSignatureFlavors } from '../components/HomSignatureFlavors';
 import { HomMixAndMatchPromo } from '../components/HomMixAndMatchPromo';
 import { HomStandardCare } from '../components/HomStandardCare';
 import { HomPokharsStory } from '../components/HomPokharsStory';
+import { BulkChallengesSection } from '../components/BulkChallengesSection';
+import { TrendingProductsSlider } from '../components/TrendingProductsSlider';
+import { AboutUsSection } from '../components/AboutUsSection';
 import { CustomerReviews } from '../components/CustomerReviews';
 import { WholesaleProcessSection } from '../components/WholesaleProcessSection';
+import { PrivateLabelBrandSection } from '../components/PrivateLabelBrandSection';
 import { QuoteFormSection } from '../components/QuoteFormSection';
 import { FAQSection } from '../components/FAQSection';
 import { HomFooter } from '../components/HomFooter';
@@ -70,12 +74,21 @@ export default function Home() {
         {/* 6. "THE AZ-OG STANDARD: A little more care in every crunch." (4-Pillar Craft) */}
         <HomStandardCare />
 
-        {/* 7. "From the Pokhars of Bihar, to Your Home" Direct Mallah Farmers Story + Behind the Crunch */}
+        {/* 8. "From the Pokhars of Bihar, to Your Home" Direct Mallah Farmers Story + Behind the Crunch */}
         <div id="pokhars-story">
           <HomPokharsStory />
         </div>
 
-        {/* 8. "Let customers speak for us" Authentic Reviews */}
+        {/* 9. Bulk Sourcing Challenges & Key Highlights (Directly before Trending Products) */}
+        <BulkChallengesSection onGetQuote={handleGetQuote} />
+
+        {/* 10. Trending Products Slider (Directly before About Us) */}
+        <TrendingProductsSlider onGetQuote={handleGetQuote} />
+
+        {/* 10. About AZ-OG Makhana (Directly before Review Section) */}
+        <AboutUsSection onGetQuote={handleGetQuote} />
+
+        {/* 10. Customer Review */}
         <div id="reviews">
           <CustomerReviews />
         </div>
@@ -83,7 +96,10 @@ export default function Home() {
         {/* 9. How Our Wholesale Process Works */}
         <WholesaleProcessSection onDiscussRequirements={() => handleGetQuote()} />
 
-        {/* 10. Request Your Custom Quote Form (Directly above FAQ) */}
+        {/* 10. Start Your Own Makhana Brand (Directly before Quote Form) */}
+        <PrivateLabelBrandSection onStartBrand={handleGetQuote} />
+
+        {/* 11. Request Your Custom Quote Form (Directly above FAQ) */}
         <QuoteFormSection
           selectedProduct={selectedProduct}
           onClearProduct={() => setSelectedProduct(undefined)}

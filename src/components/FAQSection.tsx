@@ -6,7 +6,7 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface FAQItem {
   id: string;
-  category: 'wholesale' | 'products' | 'distribution';
+  category: 'wholesale' | 'sourcing' | 'products';
   question: string;
   answer: string;
   highlight?: string;
@@ -18,64 +18,56 @@ const FAQS: FAQItem[] = [
     category: 'wholesale',
     question: 'Does AZ-OG Makhana offer wholesale supply?',
     answer:
-      'Yes. We welcome wholesale enquiries from distributors, retailers, supermarkets, dry fruit stores, food brands and bulk buyers.',
-    highlight: 'Direct Farmer-to-Business Wholesale',
+      'Yes, AZ-OG Makhana offers wholesale and bulk supply of premium-quality raw and flavoured makhana. We cater to wholesalers, distributors, retailers, supermarkets and food businesses across India.',
+    highlight: 'Pan-India Wholesale & Bulk Supply',
   },
   {
     id: 'faq-2',
-    category: 'products',
-    question: 'What types of makhana are available for wholesale?',
-    answer:
-      'We offer premium raw makhana and a selection of flavoured makhana. Product availability and specifications can be discussed with our team.',
-    highlight: 'Raw & Flavoured Varieties',
-  },
-  {
-    id: 'faq-3',
     category: 'wholesale',
     question: 'What is the minimum order quantity (MOQ)?',
     answer:
-      'MOQ depends on the product category and packaging requirements. Contact our team to discuss your order quantity.',
-    highlight: 'Flexible Bulk Order Quantities',
+      'Our minimum order quantity starts from 10 KG. Buyers can contact our team to discuss their product selection and bulk purchasing requirements.',
+    highlight: 'MOQ Starts from 10 KG',
+  },
+  {
+    id: 'faq-3',
+    category: 'sourcing',
+    question: 'Where is your makhana sourced from?',
+    answer:
+      "Our makhana is sourced from Bihar, one of India's major makhana-producing regions. We focus on product selection and grading to meet different business requirements.",
+    highlight: 'Direct Sourcing from Bihar',
   },
   {
     id: 'faq-4',
-    category: 'wholesale',
-    question: 'Do you provide bulk pricing?',
+    category: 'products',
+    question: 'What types of makhana are available for wholesale?',
     answer:
-      'Yes. We share wholesale pricing based on product selection, order quantity, and packaging requirements.',
-    highlight: 'Tiered Volume Quotations',
+      'We offer two main product categories: premium raw makhana and flavoured makhana. Buyers can enquire about available varieties and suitable bulk purchasing options.',
+    highlight: 'Raw & Flavoured Varieties',
   },
   {
     id: 'faq-5',
-    category: 'products',
-    question: 'Can I order flavoured makhana in bulk?',
+    category: 'sourcing',
+    question: 'Which grades of raw makhana do you supply?',
     answer:
-      'Yes. You can enquire about our available flavours, including Peri Peri, Cream & Onion, Achari Mango, Pudina Masala and Himalayan Salt & Pepper.',
-    highlight: '5 Signature Roasted Flavours',
+      'We offer premium Grade 6+ jumbo raw makhana. For product specifications and availability, you can contact our wholesale team.',
+    highlight: 'Premium Grade 6+ Jumbo Size',
   },
   {
     id: 'faq-6',
     category: 'products',
-    question: 'Do you offer private-label makhana?',
+    question: 'Can I purchase raw makhana for my own brand?',
     answer:
-      'We welcome private-label and customised packaging enquiries. Share your requirements to discuss available options.',
-    highlight: 'Custom & Private-Label Packaging',
+      'Yes, businesses can enquire about raw makhana sourcing for their own brand, repackaging or further processing requirements.',
+    highlight: 'Own Brand & Repackaging Sourcing',
   },
   {
     id: 'faq-7',
-    category: 'distribution',
-    question: 'Do you supply across India?',
+    category: 'wholesale',
+    question: 'Do you supply makhana to distributors and wholesalers?',
     answer:
-      'We accept wholesale enquiries from businesses across India. Delivery timelines and shipping arrangements are discussed during order confirmation.',
-    highlight: 'Pan-India Wholesale Logistics',
-  },
-  {
-    id: 'faq-8',
-    category: 'distribution',
-    question: 'How can I become a distributor of AZ-OG Makhana?',
-    answer:
-      'Share your business details and location through our enquiry form or WhatsApp. Our team will discuss the available distribution opportunities.',
-    highlight: 'Partner & Distributor Program',
+      'Yes, we welcome enquiries from wholesalers, distributors, stockists and bulk traders interested in sourcing makhana for their business.',
+    highlight: 'Distributors, Stockists & Bulk Traders',
   },
 ];
 
@@ -116,9 +108,9 @@ export const FAQSection: React.FC = () => {
         <div className="flex flex-wrap items-center justify-center gap-2">
           {[
             { id: 'all', label: 'All Questions' },
-            { id: 'wholesale', label: 'Wholesale & Pricing' },
-            { id: 'products', label: 'Products & Packaging' },
-            { id: 'distribution', label: 'Supply & Distribution' },
+            { id: 'wholesale', label: 'Wholesale & MOQ' },
+            { id: 'sourcing', label: 'Origin & Grades' },
+            { id: 'products', label: 'Products & Brand' },
           ].map((cat) => (
             <button
               key={cat.id}
