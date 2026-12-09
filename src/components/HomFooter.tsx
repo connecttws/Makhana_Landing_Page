@@ -16,6 +16,8 @@ import {
   Truck
 } from 'lucide-react';
 
+import { smoothScrollTo } from '../utils/scroll';
+
 interface HomFooterProps {
   onExploreCollection?: () => void;
 }
@@ -34,14 +36,11 @@ export const HomFooter: React.FC<HomFooterProps> = ({ onExploreCollection }) => 
   };
 
   const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    smoothScrollTo(id);
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    smoothScrollTo('#');
   };
 
   return (
@@ -247,86 +246,62 @@ export const HomFooter: React.FC<HomFooterProps> = ({ onExploreCollection }) => 
             <ul className="space-y-3 text-sm text-[#EDEAE1] font-normal">
               <li>
                 <button 
-                  onClick={() => scrollToSection('choose-makhana')} 
+                  onClick={() => scrollToSection('trending-products')} 
                   className="hover:text-white hover:translate-x-1 transition-all cursor-pointer text-left flex items-center gap-1.5"
                 >
-                  <span>Shop All Makhanas</span>
+                  <span>Trending Products</span>
                 </button>
               </li>
               <li>
                 <button 
-                  onClick={() => scrollToSection('premium-raw')} 
+                  onClick={() => scrollToSection('bulk-solutions')} 
                   className="hover:text-white hover:translate-x-1 transition-all cursor-pointer text-left flex items-center gap-1.5"
                 >
-                  <span>Premium Raw Makhana</span>
+                  <span>Bulk Makhana Supply</span>
                 </button>
               </li>
               <li>
                 <button 
-                  onClick={() => scrollToSection('signature-flavors')} 
-                  className="hover:text-white hover:translate-x-1 transition-all cursor-pointer text-left flex items-center gap-1.5"
-                >
-                  <span>Flavoured Roasted Jars</span>
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => scrollToSection('mix-and-match')} 
+                  onClick={() => scrollToSection('start-your-brand')} 
                   className="hover:text-white hover:translate-x-1 transition-all cursor-pointer text-left flex items-center gap-1.5 text-[#F3DCBE] font-medium"
                 >
-                  <span>Buy 2, Get 1 Free Edit</span>
+                  <span>Private Label &amp; Own Brand</span>
                 </button>
               </li>
               <li>
                 <button 
-                  onClick={() => scrollToSection('signature-flavors')} 
+                  onClick={() => scrollToSection('get-quote')} 
                   className="hover:text-white hover:translate-x-1 transition-all cursor-pointer text-left flex items-center gap-1.5"
                 >
-                  <span>Trial 5-Flavor Combos</span>
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => scrollToSection('our-story')} 
-                  className="hover:text-white hover:translate-x-1 transition-all cursor-pointer text-left flex items-center gap-1.5"
-                >
-                  <span>Gifting &amp; Value Packs</span>
+                  <span>Request Custom Quote</span>
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: The HOM Heritage (Col 7-8) */}
+          {/* Column 3: Company & Process */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#C8A24A]" />
               <h4 className="font-bold text-white uppercase tracking-[0.16em] text-xs">
-                Our Heritage
+                Company
               </h4>
             </div>
             <ul className="space-y-3 text-sm text-[#EDEAE1] font-normal">
               <li>
                 <button 
-                  onClick={() => scrollToSection('pokhars-story')} 
+                  onClick={() => scrollToSection('about-us')} 
                   className="hover:text-white hover:translate-x-1 transition-all cursor-pointer text-left flex items-center gap-1.5"
                 >
-                  <span>The Pokhars of Bihar</span>
+                  <span>About AZ-OG Makhana</span>
                 </button>
               </li>
               <li>
                 <button 
-                  onClick={() => scrollToSection('our-story')} 
+                  onClick={() => scrollToSection('bulk-solutions')} 
                   className="hover:text-white hover:translate-x-1 transition-all cursor-pointer text-left flex items-center gap-1.5"
                 >
-                  <span>The 4 AZ-OG Standards</span>
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => scrollToSection('pokhars-story')} 
-                  className="hover:text-white hover:translate-x-1 transition-all cursor-pointer text-left flex items-center gap-1.5"
-                >
-                  <span>Behind the Crunch Film</span>
+                  <span>Bulk Sourcing Solutions</span>
                 </button>
               </li>
               <li>
