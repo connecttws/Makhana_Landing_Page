@@ -53,7 +53,7 @@ export const BulkChallengesSection: React.FC<BulkChallengesSectionProps> = ({
         <div className="sm:rounded-[34px] sm:bg-white sm:border sm:border-[#E8DFD3] sm:shadow-[0_14px_45px_rgba(21,128,61,0.06)] p-0 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left Column: H1 Problem-Solution Copy & Get Quote CTA */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-6 flex flex-col items-center text-center lg:items-start lg:text-left">
             <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#DCFCE7] border border-[#BBF7D0] text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#15803D]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#15803D]" />
               <span>RELIABLE B2B SOURCING PARTNER</span>
@@ -66,11 +66,11 @@ export const BulkChallengesSection: React.FC<BulkChallengesSectionProps> = ({
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-[#555555] font-normal leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base text-[#555555] font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
               AZ-OG Makhana makes bulk sourcing easier by offering premium-quality makhana directly from Bihar at competitive wholesale prices. We help businesses overcome sourcing challenges with quality products, bulk supply and private-label options to build their own makhana brand.
             </p>
 
-            <div className="pt-2">
+            <div className="pt-2 flex justify-center lg:justify-start w-full">
               <a
                 href="#get-quote"
                 onClick={handleQuoteClick}
@@ -85,7 +85,7 @@ export const BulkChallengesSection: React.FC<BulkChallengesSectionProps> = ({
           {/* Right Column: Key Highlights Panel */}
           <div className="lg:col-span-5">
             <div className="rounded-[20px] sm:rounded-[24px] bg-white sm:bg-[#FAF7F2] border border-[#EAE0D3] p-5 sm:p-7 space-y-5">
-              <div className="border-b border-[#E7DDD0] pb-3.5">
+              <div className="border-b border-[#E7DDD0] pb-3.5 text-center lg:text-left">
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#965E44]">
                   KEY HIGHLIGHTS
                 </p>
