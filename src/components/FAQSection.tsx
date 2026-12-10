@@ -193,7 +193,7 @@ export const FAQSection: React.FC = () => {
 
           <div className="flex items-center gap-3 shrink-0">
             <a
-              href="mailto:care@azogmakhana.com"
+              href="mailto:azogmakhana@gmail.com"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-stone-300 text-xs font-semibold text-[#2A2A2A] hover:border-[#1F5C4A] hover:text-[#1F5C4A] transition-colors bg-white shadow-2xs"
             >
               <Mail className="w-3.5 h-3.5 text-[#1F5C4A]" />

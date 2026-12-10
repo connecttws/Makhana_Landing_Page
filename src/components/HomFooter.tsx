@@ -91,11 +91,11 @@ export const HomFooter: React.FC<HomFooterProps> = () => {
               </a>
 
               <a
-                href="mailto:care@azogmakhana.com"
+                href="mailto:azogmakhana@gmail.com"
                 className="flex items-center gap-3 text-white hover:text-[#C8A24A] transition-colors font-medium break-all"
               >
                 <Mail className="w-4 h-4 text-[#C8A24A] shrink-0" />
-                <span>care@azogmakhana.com</span>
+                <span>azogmakhana@gmail.com</span>
               </a>
 
               <div className="flex items-center gap-3 text-[#C5D2CB]">
