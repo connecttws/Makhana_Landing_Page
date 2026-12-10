@@ -7,47 +7,47 @@ import {
   Pause,
   Play,
   ArrowRight,
-  Flame,
+  Sparkles,
 } from 'lucide-react';
 
 interface TrendingProductsSliderProps {
   onGetQuote?: (productName?: string) => void;
 }
 
-const TRENDING_PRODUCTS = [
+const SHARED_CARD_TITLE = 'Discover the Quality of AZ-OG Makhana';
+const SHARED_CARD_DESCRIPTION =
+  'AZ-OG Makhana brings you premium-quality makhana, carefully sourced from the farms of Bihar. With a focus on freshness, taste and quality, we offer makhana suitable for wholesalers, retailers, distributors and bulk buyers across India.';
+
+const PREMIUM_PRODUCTS = [
   {
     id: 'trend-zyest',
-    name: 'AZ-OG Zyest Makhana',
-    badge: 'Bestseller Pack',
-    description:
-      'Signature Grade 6+ jumbo makhana pouch crafted for retail stores, supermarkets, and distributors.',
+    name: SHARED_CARD_TITLE,
+    badge: 'Farm Fresh Bihar',
+    description: SHARED_CARD_DESCRIPTION,
     image:
       '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM.jpeg',
   },
   {
     id: 'trend-phool',
-    name: 'AZ-OG Phool Makhana (Raw Grade 6+)',
+    name: SHARED_CARD_TITLE,
     badge: 'Wholesale Favorite',
-    description:
-      'Naturally sourced snow-white foxnuts from Bihar with zero trans fat and high nutritional value.',
+    description: SHARED_CARD_DESCRIPTION,
     image:
       '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM%20(1).jpeg',
   },
   {
     id: 'trend-healthy-bites',
-    name: 'AZ-OG Makhana Healthy Bites',
+    name: SHARED_CARD_TITLE,
     badge: 'Zero Trans Fat',
-    description:
-      'Clean, gluten-free, crunchy makhana packaged for dry fruit stores, retail shelves, and bulk traders.',
+    description: SHARED_CARD_DESCRIPTION,
     image:
       '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.35%20AM.jpeg',
   },
   {
     id: 'trend-retail-edition',
-    name: 'AZ-OG Handpicked Pack & Private Label',
+    name: SHARED_CARD_TITLE,
     badge: 'Private Label Ready',
-    description:
-      'Flexible bulk sourcing & customised packaging solutions ready for your own retail brand.',
+    description: SHARED_CARD_DESCRIPTION,
     image:
       '/images/ag-og/WhatsApp%20Image%202026-11-30%20at%2011.08.22%20AM.jpeg',
   },
@@ -60,7 +60,7 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
   const [isPaused, setIsPaused] = useState(false);
   const [visibleCount, setVisibleCount] = useState(3);
 
-  const total = TRENDING_PRODUCTS.length;
+  const total = PREMIUM_PRODUCTS.length;
 
   useEffect(() => {
     const handleResize = () => {
@@ -99,7 +99,7 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
     if (isPaused) return;
     const interval = setInterval(() => {
       nextSlide();
-    }, 3800);
+    }, 4200);
     return () => clearInterval(interval);
   }, [isPaused, nextSlide]);
 
@@ -147,14 +147,14 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-3">
           <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#15803D] bg-[#DCFCE7] border border-[#BBF7D0] px-4 py-1.5 rounded-full">
-            <Flame className="w-3.5 h-3.5 text-[#15803D]" />
-            <span>MOST REQUESTED PACKS</span>
+            <Sparkles className="w-3.5 h-3.5 text-[#15803D]" />
+            <span>SIGNATURE WHOLESALE LINEUP</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-[-0.03em] leading-tight">
-            Trending{' '}
+            Our{' '}
             <span className="font-serif italic font-normal text-[#15803D]">
-              Products
+              Premium Makhana
             </span>
           </h2>
 
@@ -173,20 +173,20 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
           onTouchEnd={handleTouchEnd}
         >
           <div
-            className="flex transition-transform duration-500 ease-out will-change-transform"
+            className="flex items-stretch transition-transform duration-500 ease-out will-change-transform"
             style={{
               transform: `translate3d(-${translatePercent}%, 0, 0)`,
             }}
           >
-            {TRENDING_PRODUCTS.map((prod) => (
+            {PREMIUM_PRODUCTS.map((prod) => (
               <div
                 key={prod.id}
-                className="w-full sm:w-1/2 lg:w-1/3 shrink-0 px-3 sm:px-3.5"
+                className="w-full sm:w-1/2 lg:w-1/3 shrink-0 px-3 sm:px-3.5 flex"
               >
-                <div className="h-full rounded-[24px] bg-white border border-[#E8DFD3] hover:border-[#15803D]/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group">
+                <div className="w-full rounded-[26px] bg-white border border-[#E8DFD3] hover:border-[#15803D]/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
                   
-                  {/* Product Photo Frame */}
-                  <div className="relative aspect-[4/5] overflow-hidden bg-[#FAF4EC]">
+                  {/* Balanced Square Product Photo Frame */}
+                  <div className="relative aspect-[4/4] overflow-hidden bg-[#FAF4EC] shrink-0">
                     <img
                       src={prod.image}
                       alt={prod.name}
@@ -195,19 +195,19 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
                       loading="lazy"
                     />
                     <div className="absolute top-3.5 left-3.5">
-                      <span className="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/95 text-[#15803D] shadow-xs">
+                      <span className="px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-wider bg-white/95 text-[#15803D] shadow-xs border border-[#DCFCE7]">
                         {prod.badge}
                       </span>
                     </div>
                   </div>
 
-                  {/* Card Details & Card Quote Link */}
-                  <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between space-y-4 border-t border-[#F5ECE0]">
-                    <div className="space-y-1.5">
-                      <h3 className="text-lg sm:text-xl font-bold text-[#111111] group-hover:text-[#15803D] transition-colors leading-snug">
+                  {/* Card Details & Action */}
+                  <div className="p-6 flex flex-col flex-1 justify-between gap-5 border-t border-[#F5ECE0]">
+                    <div className="space-y-2.5">
+                      <h3 className="text-[17px] sm:text-[19px] font-bold text-[#111111] group-hover:text-[#15803D] transition-colors leading-snug tracking-tight">
                         {prod.name}
                       </h3>
-                      <p className="text-xs sm:text-[13px] text-[#555555] font-normal leading-relaxed">
+                      <p className="text-[13px] text-[#555555] font-normal leading-relaxed">
                         {prod.description}
                       </p>
                     </div>
@@ -233,7 +233,7 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
           <button
             onClick={prevSlide}
             className="w-10 h-10 rounded-full bg-white border border-[#D5CBC0] hover:border-[#15803D] hover:text-[#15803D] text-stone-600 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
-            aria-label="Previous Trending Product"
+            aria-label="Previous Product"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -256,7 +256,7 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
           <button
             onClick={nextSlide}
             className="w-10 h-10 rounded-full bg-white border border-[#D5CBC0] hover:border-[#15803D] hover:text-[#15803D] text-stone-600 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
-            aria-label="Next Trending Product"
+            aria-label="Next Product"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -279,7 +279,7 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
         <div className="mt-8 text-center">
           <a
             href="#get-quote"
-            onClick={(e) => triggerQuote(e, 'Trending Wholesale Products')}
+            onClick={(e) => triggerQuote(e, 'Our Premium Makhana')}
             className="inline-flex items-center justify-center gap-2.5 px-9 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all cursor-pointer shadow-[0_8px_22px_rgba(22,163,74,0.3)] hover:shadow-[0_10px_26px_rgba(22,163,74,0.4)] hover:-translate-y-0.5 group"
           >
             <span>Get Quote</span>
