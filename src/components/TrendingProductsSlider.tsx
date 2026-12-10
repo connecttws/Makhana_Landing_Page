@@ -14,40 +14,28 @@ interface TrendingProductsSliderProps {
   onGetQuote?: (productName?: string) => void;
 }
 
-const SHARED_CARD_TITLE = 'Discover the Quality of AZ-OG Makhana';
-const SHARED_CARD_DESCRIPTION =
-  'AZ-OG Makhana brings you premium-quality makhana, carefully sourced from the farms of Bihar. With a focus on freshness, taste and quality, we offer makhana suitable for wholesalers, retailers, distributors and bulk buyers across India.';
-
-const PREMIUM_PRODUCTS = [
+const PRODUCT_GALLERY = [
   {
-    id: 'trend-zyest',
-    name: SHARED_CARD_TITLE,
-    badge: 'Farm Fresh Bihar',
-    description: SHARED_CARD_DESCRIPTION,
+    id: 'prod-1',
+    alt: 'AZ-OG Zyest Makhana Pouch',
     image:
       '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM.jpeg',
   },
   {
-    id: 'trend-phool',
-    name: SHARED_CARD_TITLE,
-    badge: 'Wholesale Favorite',
-    description: SHARED_CARD_DESCRIPTION,
+    id: 'prod-2',
+    alt: 'AZ-OG Phool Makhana Raw Pack',
     image:
       '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.36%20AM%20(1).jpeg',
   },
   {
-    id: 'trend-healthy-bites',
-    name: SHARED_CARD_TITLE,
-    badge: 'Zero Trans Fat',
-    description: SHARED_CARD_DESCRIPTION,
+    id: 'prod-3',
+    alt: 'AZ-OG Makhana Healthy Bites Pouch',
     image:
       '/images/ag-og/WhatsApp%20Image%202026-12-01%20at%2011.13.35%20AM.jpeg',
   },
   {
-    id: 'trend-retail-edition',
-    name: SHARED_CARD_TITLE,
-    badge: 'Private Label Ready',
-    description: SHARED_CARD_DESCRIPTION,
+    id: 'prod-4',
+    alt: 'AZ-OG Makhana Handpicked Retail Pack',
     image:
       '/images/ag-og/WhatsApp%20Image%202026-11-30%20at%2011.08.22%20AM.jpeg',
   },
@@ -60,7 +48,7 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
   const [isPaused, setIsPaused] = useState(false);
   const [visibleCount, setVisibleCount] = useState(3);
 
-  const total = PREMIUM_PRODUCTS.length;
+  const total = PRODUCT_GALLERY.length;
 
   useEffect(() => {
     const handleResize = () => {
@@ -99,7 +87,7 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
     if (isPaused) return;
     const interval = setInterval(() => {
       nextSlide();
-    }, 4200);
+    }, 4000);
     return () => clearInterval(interval);
   }, [isPaused, nextSlide]);
 
@@ -127,10 +115,10 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
     touchEndX.current = null;
   };
 
-  const triggerQuote = (e: React.MouseEvent, itemLabel: string) => {
+  const triggerQuote = (e: React.MouseEvent) => {
     if (onGetQuote) {
       e.preventDefault();
-      onGetQuote(itemLabel);
+      onGetQuote('Our Premium Makhana — Wholesale & Bulk Supply');
     }
   };
 
@@ -144,7 +132,7 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         
-        {/* Section Header */}
+        {/* Top Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-3">
           <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#15803D] bg-[#DCFCE7] border border-[#BBF7D0] px-4 py-1.5 rounded-full">
             <Sparkles className="w-3.5 h-3.5 text-[#15803D]" />
@@ -157,13 +145,9 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
               Premium Makhana
             </span>
           </h2>
-
-          <p className="text-sm sm:text-base text-[#555555] font-normal leading-relaxed">
-            Explore our authentic AZ-OG Makhana packs trusted by wholesalers, retailers, and bulk buyers across India.
-          </p>
         </div>
 
-        {/* Stepped Carousel Viewport */}
+        {/* Pure Image-Only Stepped Carousel */}
         <div
           className="relative max-w-6xl mx-auto overflow-hidden touch-pan-y"
           onMouseEnter={() => setIsPaused(true)}
@@ -173,55 +157,26 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
           onTouchEnd={handleTouchEnd}
         >
           <div
-            className="flex items-stretch transition-transform duration-500 ease-out will-change-transform"
+            className="flex transition-transform duration-500 ease-out will-change-transform"
             style={{
               transform: `translate3d(-${translatePercent}%, 0, 0)`,
             }}
           >
-            {PREMIUM_PRODUCTS.map((prod) => (
+            {PRODUCT_GALLERY.map((item) => (
               <div
-                key={prod.id}
-                className="w-full sm:w-1/2 lg:w-1/3 shrink-0 px-3 sm:px-3.5 flex"
+                key={item.id}
+                className="w-full sm:w-1/2 lg:w-1/3 shrink-0 px-3 sm:px-3.5"
               >
-                <div className="w-full rounded-[26px] bg-white border border-[#E8DFD3] hover:border-[#15803D]/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
-                  
-                  {/* Balanced Square Product Photo Frame */}
-                  <div className="relative aspect-[4/4] overflow-hidden bg-[#FAF4EC] shrink-0">
+                <div className="rounded-[26px] bg-[#FAF4EC] border border-[#E8DFD3] hover:border-[#15803D]/50 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group">
+                  <div className="relative aspect-[4/5] overflow-hidden">
                     <img
-                      src={prod.image}
-                      alt={prod.name}
+                      src={item.image}
+                      alt={item.alt}
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 select-none"
                       draggable={false}
                       loading="lazy"
                     />
-                    <div className="absolute top-3.5 left-3.5">
-                      <span className="px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-wider bg-white/95 text-[#15803D] shadow-xs border border-[#DCFCE7]">
-                        {prod.badge}
-                      </span>
-                    </div>
                   </div>
-
-                  {/* Card Details & Action */}
-                  <div className="p-6 flex flex-col flex-1 justify-between gap-5 border-t border-[#F5ECE0]">
-                    <div className="space-y-2.5">
-                      <h3 className="text-[17px] sm:text-[19px] font-bold text-[#111111] group-hover:text-[#15803D] transition-colors leading-snug tracking-tight">
-                        {prod.name}
-                      </h3>
-                      <p className="text-[13px] text-[#555555] font-normal leading-relaxed">
-                        {prod.description}
-                      </p>
-                    </div>
-
-                    <a
-                      href="#get-quote"
-                      onClick={(e) => triggerQuote(e, prod.name)}
-                      className="w-full py-3 px-4 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_6px_18px_rgba(22,163,74,0.28)] hover:shadow-[0_8px_22px_rgba(22,163,74,0.38)]"
-                    >
-                      <span>Get Quote</span>
-                      <ArrowRight className="w-4 h-4 shrink-0" />
-                    </a>
-                  </div>
-
                 </div>
               </div>
             ))}
@@ -229,7 +184,7 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
         </div>
 
         {/* Slider Controls */}
-        <div className="mt-8 flex items-center justify-center gap-4">
+        <div className="mt-7 flex items-center justify-center gap-4">
           <button
             onClick={prevSlide}
             className="w-10 h-10 rounded-full bg-white border border-[#D5CBC0] hover:border-[#15803D] hover:text-[#15803D] text-stone-600 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
@@ -275,16 +230,29 @@ export const TrendingProductsSlider: React.FC<TrendingProductsSliderProps> = ({
           </button>
         </div>
 
-        {/* Section Primary CTA */}
-        <div className="mt-8 text-center">
-          <a
-            href="#get-quote"
-            onClick={(e) => triggerQuote(e, 'Our Premium Makhana')}
-            className="inline-flex items-center justify-center gap-2.5 px-9 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all cursor-pointer shadow-[0_8px_22px_rgba(22,163,74,0.3)] hover:shadow-[0_10px_26px_rgba(22,163,74,0.4)] hover:-translate-y-0.5 group"
-          >
-            <span>Get Quote</span>
-            <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
-          </a>
+        {/* Common Centered Heading, Paragraph & Get Quote CTA Below Product Images */}
+        <div className="mt-12 sm:mt-14 max-w-3xl mx-auto text-center space-y-5">
+          <h3 className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#111111] tracking-[-0.02em] leading-tight">
+            Discover the Quality of{' '}
+            <span className="font-serif italic font-normal text-[#15803D]">
+              AZ-OG Makhana
+            </span>
+          </h3>
+
+          <p className="text-sm sm:text-base text-[#555555] font-normal leading-relaxed">
+            AZ-OG Makhana brings you premium-quality makhana, carefully sourced from the farms of Bihar. With a focus on freshness, taste and quality, we offer makhana suitable for wholesalers, retailers, distributors and bulk buyers across India.
+          </p>
+
+          <div className="pt-2">
+            <a
+              href="#get-quote"
+              onClick={triggerQuote}
+              className="inline-flex items-center justify-center gap-2.5 px-9 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#15803D] via-[#16A34A] to-[#1D9F4E] hover:from-[#166534] hover:to-[#15803D] rounded-full transition-all cursor-pointer shadow-[0_8px_22px_rgba(22,163,74,0.3)] hover:shadow-[0_10px_26px_rgba(22,163,74,0.4)] hover:-translate-y-0.5 group"
+            >
+              <span>Get Quote</span>
+              <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+            </a>
+          </div>
         </div>
 
       </div>
