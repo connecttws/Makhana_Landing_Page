@@ -46,15 +46,15 @@ export const BulkChallengesSection: React.FC<BulkChallengesSectionProps> = ({
   return (
     <section
       id="bulk-solutions"
-      className="py-16 sm:py-24 bg-[#FFF8F1] border-b border-[#F0E5D8]"
+      className="py-12 sm:py-24 bg-[#FFF8F1] border-b border-[#F0E5D8]"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
         
-        <div className="rounded-[28px] sm:rounded-[34px] bg-white border border-[#E8DFD3] shadow-[0_14px_45px_rgba(21,128,61,0.06)] p-7 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="sm:rounded-[34px] sm:bg-white sm:border sm:border-[#E8DFD3] sm:shadow-[0_14px_45px_rgba(21,128,61,0.06)] p-0 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left Column: H1 Problem-Solution Copy & Get Quote CTA */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#DCFCE7] border border-[#BBF7D0] text-xs font-bold uppercase tracking-[0.18em] text-[#15803D]">
+            <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#DCFCE7] border border-[#BBF7D0] text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#15803D]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#15803D]" />
               <span>RELIABLE B2B SOURCING PARTNER</span>
             </div>
@@ -84,7 +84,7 @@ export const BulkChallengesSection: React.FC<BulkChallengesSectionProps> = ({
 
           {/* Right Column: Key Highlights Panel */}
           <div className="lg:col-span-5">
-            <div className="rounded-[24px] bg-[#FAF7F2] border border-[#EAE0D3] p-6 sm:p-7 space-y-5">
+            <div className="rounded-[20px] sm:rounded-[24px] bg-white sm:bg-[#FAF7F2] border border-[#EAE0D3] p-5 sm:p-7 space-y-5">
               <div className="border-b border-[#E7DDD0] pb-3.5">
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#965E44]">
                   KEY HIGHLIGHTS
