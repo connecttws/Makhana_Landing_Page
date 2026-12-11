@@ -39,13 +39,20 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FFF8F1] text-[#222222] font-sans antialiased selection:bg-[#FFE0B2] selection:text-[#E65100]">
-        {/* Meta Pixel NoScript Fallback */}
+        {/* Meta Pixel NoScript Fallbacks */}
         <noscript>
           <img
             height="1"
             width="1"
             style={{ display: 'none' }}
             src="https://www.facebook.com/tr?id=1042303958919095&ev=PageView&noscript=1"
+            alt=""
+          />
+          <img
+            height="1"
+            width="1"
+            style={{ display: 'none' }}
+            src="https://www.facebook.com/tr?id=1491072329093177&ev=PageView&noscript=1"
             alt=""
           />
         </noscript>
@@ -69,6 +76,7 @@ export default function RootLayout({
               s.parentNode.insertBefore(t,s)}(window, document,'script',
               'https://connect.facebook.net/en_US/fbevents.js');
               fbq('init', '1042303958919095');
+              fbq('init', '1491072329093177');
               fbq('track', 'PageView');
             `,
           }}
