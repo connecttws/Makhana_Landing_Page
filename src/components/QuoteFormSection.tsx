@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   User,
   Phone,
@@ -46,6 +47,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
   selectedProduct,
   onClearProduct,
 }) => {
+  const router = useRouter();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [city, setCity] = useState('');
@@ -84,6 +86,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
     });
 
     setIsSubmitting(true);
+    let savedToSheet = false;
     try {
       const res = await fetch('/api/quote', {
         method: 'POST',
@@ -103,6 +106,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
       if (!res.ok) {
         setErrorMsg(data.error || 'Could not save to Google Sheet right now, you can still send via WhatsApp below.');
       } else {
+        savedToSheet = true;
         setSheetSaved(true);
       }
     } catch {
@@ -110,7 +114,24 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
     } finally {
       setIsSubmitting(false);
       setSubmittedUrl(whatsappUrl);
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      try {
+        sessionStorage.setItem(
+          'azog_last_quote',
+          JSON.stringify({
+            name: name.trim(),
+            city: city.trim(),
+            businessType,
+            quantityRequired,
+            deliveryTimeline,
+            selectedProduct: selectedProduct || '',
+            whatsappUrl,
+            sheetSaved: savedToSheet,
+          })
+        );
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
+      router.push('/thank-you');
     }
   };
 

@@ -91,11 +91,11 @@ export const HomFooter: React.FC<HomFooterProps> = () => {
               </a>
 
               <a
-                href="mailto:azogmakhana@gmail.com"
+                href="mailto:info@az-og.com"
                 className="flex items-center gap-3 text-white hover:text-[#C8A24A] transition-colors font-medium break-all"
               >
                 <Mail className="w-4 h-4 text-[#C8A24A] shrink-0" />
-                <span>azogmakhana@gmail.com</span>
+                <span>info@az-og.com</span>
               </a>
 
               <div className="flex items-center gap-3 text-[#C5D2CB]">
@@ -170,7 +170,7 @@ export const HomFooter: React.FC<HomFooterProps> = () => {
           <p>© {new Date().getFullYear()} AZ-OG Makhana. All rights reserved.</p>
 
           <button
-            onClick={() => scrollToSection('#')}
+            onClick={() => scrollToSection('top')}
             className="inline-flex items-center gap-1.5 text-[#C8A24A] hover:text-white transition-colors cursor-pointer font-semibold"
             title="Back to top"
           >

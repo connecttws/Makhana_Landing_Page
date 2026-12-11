@@ -9,10 +9,23 @@ export function smoothScrollTo(target: string, duration = 680): void {
   const startY = window.scrollY;
   let targetY = 0;
 
-  if (target && target !== '#') {
+  if (target === 'top') {
+    targetY = 0;
+  } else if (!target || target === '#') {
+    if (window.location.pathname !== '/') {
+      window.location.href = '/';
+      return;
+    }
+    targetY = 0;
+  } else {
     const cleanId = target.replace(/^#/, '');
     const el = document.getElementById(cleanId);
-    if (!el) return;
+    if (!el) {
+      if (window.location.pathname !== '/') {
+        window.location.href = `/#${cleanId}`;
+      }
+      return;
+    }
     const rect = el.getBoundingClientRect();
     targetY = Math.max(0, rect.top + window.scrollY - headerOffset);
   }
